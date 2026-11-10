@@ -32,12 +32,19 @@ export const VOLATILE_FIELDS = {
 # unrelated words and corrupt the fixture.
 const MIN_SECRET_LEN = 3
 
-# Replace identity-bearing fields and every occurrence of the instance's hosts
-# and secrets, at any depth, in any record, list or string.
+# Replace identity-bearing fields, every occurrence of the instance's hosts and
+# secrets, and every string that is exactly one of the identities, at any depth,
+# in any record, list or string.
+#
+# Secrets (the password) are replaced wherever they occur, even inside a longer
+# string. Identities (the username) are replaced only as whole values: Nexus
+# echoes an account name as a field value, never inside other text, and a short
+# name such as `api` would otherwise turn `pyproject-api` into `pyproject-REDACTED`.
 export def redact [
     value: any
     --hosts: list<string> = []
     --secrets: list<string> = []
+    --identities: list<string> = []
 ]: nothing -> any {
     let kind = ($value | describe --detailed | get type)
 
@@ -50,14 +57,15 @@ export def redact [
             } else if $k in ($VOLATILE_FIELDS | columns) {
                 $VOLATILE_FIELDS | get $k
             } else {
-                redact $v --hosts $hosts --secrets $secrets
+                redact $v --hosts $hosts --secrets $secrets --identities $identities
             }
             {k: $k, v: $new}
         }
         | reduce --fold {} {|it, acc| $acc | insert $it.k $it.v }
     } else if $kind == "list" {
-        $value | each {|v| redact $v --hosts $hosts --secrets $secrets }
+        $value | each {|v| redact $v --hosts $hosts --secrets $secrets --identities $identities }
     } else if $kind == "string" {
+        if ($value | is-not-empty) and $value in $identities { return "REDACTED" }
         mut s = $value
         # Longest first, so "host:port" is replaced before the bare host.
         for h in ($hosts | where {|h| ($h | str length) > 0 } | sort-by {|h| $h | str length } --reverse) {
@@ -109,7 +117,8 @@ def main [
     let user = ($env.NEXUS_USERNAME? | default "")
     let password = ($env.NEXUS_PASSWORD? | default "")
     let hosts = (hosts-of $base)
-    let secrets = ([$user $password] | where {|s| ($s | is-not-empty) })
+    let secrets = ([$password] | where {|s| ($s | is-not-empty) })
+    let identities = ([$user] | where {|s| ($s | is-not-empty) })
 
     mkdir $out
 
@@ -118,7 +127,7 @@ def main [
     require-ok $repos "GET /service/rest/v1/repositories"
 
     let all = $repos.body
-    (redact $all --hosts $hosts --secrets $secrets
+    (redact $all --hosts $hosts --secrets $secrets --identities $identities
         | to json --indent 2
         | save --force $"($out)/repositories.json")
     print --stderr $"  wrote ($out)/repositories.json — ($all | length) repositories"
@@ -151,7 +160,7 @@ def main [
 
             let body = $response.body
             let path = $"($out)/($repo.format)/($repo.name)-page-($page).json"
-            (redact $body --hosts $hosts --secrets $secrets
+            (redact $body --hosts $hosts --secrets $secrets --identities $identities
                 | to json --indent 2
                 | save --force $path)
 

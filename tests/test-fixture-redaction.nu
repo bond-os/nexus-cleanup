@@ -37,7 +37,7 @@ def sample []: nothing -> record {
 }
 
 def redacted []: nothing -> record {
-    redact (sample) --hosts (hosts-of $"https://($HOST):8443") --secrets [$USER $PASSWORD]
+    redact (sample) --hosts (hosts-of $"https://($HOST):8443") --secrets [$PASSWORD] --identities [$USER]
 }
 
 def as-text []: nothing -> string { redacted | to json }
@@ -86,5 +86,21 @@ run-suite "fixture redaction" [
         # Substituting a 2-character secret would corrupt unrelated text.
         let out = (redact {note: "the maven2 format"} --hosts [] --secrets ["en"] | get note)
         assert equal $out "the maven2 format"
+    } }
+    { name: "the password is replaced even inside a longer string", run: {||
+        let out = (redact {note: $"leaked ($PASSWORD) here"} --secrets [$PASSWORD] | get note)
+        assert equal $out "leaked REDACTED here"
+    } }
+    { name: "a username is replaced as a whole value, at any depth", run: {||
+        let out = (redact {meta: {createdBy: "api"}, tags: ["api"]} --identities ["api"])
+        assert equal $out.meta.createdBy "REDACTED"
+        assert equal $out.tags ["REDACTED"]
+    } }
+    { name: "a username inside a package name is left alone", run: {||
+        # A three-letter account name occurs in package names; substituting it
+        # turned pyproject-api into pyproject-REDACTED in recorded fixtures.
+        let out = (redact {name: "pyproject-api", path: "/packages/pyproject-api/1.10.0/pyproject_api-1.10.0-py3-none-any.whl"} --identities ["api"])
+        assert equal $out.name "pyproject-api"
+        assert equal $out.path "/packages/pyproject-api/1.10.0/pyproject_api-1.10.0-py3-none-any.whl"
     } }
 ]
