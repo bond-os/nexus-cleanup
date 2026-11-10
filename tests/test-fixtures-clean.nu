@@ -51,6 +51,13 @@ run-suite "fixtures are clean" [
         # blobRef embeds the blob store name and its UUID.
         assert equal (values-of "blobRef") ["redacted-blobref"]
     } }
+    { name: "the redaction placeholder only ever replaces a whole value", run: {||
+        # Inside other text it means a short credential was substituted into
+        # package names (pyproject-api became pyproject-REDACTED), or Nexus echoed
+        # the password back. Either is worth reading before committing.
+        let embedded = ((all-text) | parse --regex '(?P<v>"[^"]*REDACTED[^"]*")' | get v | where {|v| $v != '"REDACTED"' })
+        assert equal $embedded []
+    } }
     { name: "every downloadUrl points at the placeholder host", run: {||
         let hosts = (download-urls | each {|u| $u | url parse | get host } | uniq | sort)
         assert equal $hosts [$PLACEHOLDER_HOST]

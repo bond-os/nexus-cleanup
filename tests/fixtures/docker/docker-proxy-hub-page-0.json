@@ -1,201 +1,6 @@
 {
   "items": [
     {
-      "id": "ZG9ja2VyLXByb3h5LWh1Yjo0ZjFiYmNkZA",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "library/postgres",
-      "version": "17",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/postgres/manifests/17",
-          "path": "/v2/library/postgres/manifests/17",
-          "id": "ZG9ja2VyLXByb3h5LWh1Yjo5ZTM3NzliYQ",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "e90eefa38ebb703647c7dbf57fc658eefc189476",
-            "sha256": "3962158596daaef3682838cc8eb0e719ad1ce520f88e34596ce8d5de1b6330a1"
-          },
-          "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2025-07-21T16:24:22.735+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 10264,
-          "blobCreated": "2025-04-07T19:59:07.211+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2025-07-21T16:24:22.735+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "totalSize": "110.64 MB",
-            "os": "linux",
-            "created": "2026-07-07T17:47:20.839800572Z",
-            "entrypoint": [
-              "docker-entrypoint.sh"
-            ],
-            "exposedPorts": [
-              "5432/tcp"
-            ],
-            "workingDir": "/",
-            "cmd": [
-              "postgres"
-            ],
-            "history": [
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "ADD alpine-minirootfs-3.24.1-x86_64.tar.gz / # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "CMD [\"/bin/sh\"]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:09.702347223Z",
-                "created_by": "RUN /bin/sh -c set -eux; \taddgroup -g 70 -S postgres; \tadduser -u 70 -S -D -G postgres -H -h /var/lib/postgresql -s /bin/sh postgres; \tinstall --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "ENV GOSU_VERSION=1.19",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .gosu-deps \t\tca-certificates \t\tdpkg \t\tgnupg \t; \t\tdpkgArch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \twget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \twget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc\"; \t\texport GNUPGHOME=\"$(mktemp -d)\"; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; \tgpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" /usr/local/bin/gosu.asc; \t\tapk del --no-network .gosu-deps; \t\tchmod +x /usr/local/bin/gosu; \tgosu --version; \tgosu nobody true # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "RUN /bin/sh -c set -eux; ln -svf gosu /usr/local/bin/su-exec; su-exec nobody true # backwards compatibility (removed in PostgreSQL 17+) # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "ENV LANG=en_US.utf8",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "RUN /bin/sh -c mkdir /docker-entrypoint-initdb.d # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_MAJOR=16",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_VERSION=16.14",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.486302295Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\twget -O postgresql.tar.bz2 \"https://ftp.postgresql.org/pub/source/v$PG_VERSION/postgresql-$PG_VERSION.tar.bz2\"; \techo \"$PG_SHA256 *postgresql.tar.bz2\" | sha256sum -c -; \tmkdir -p /usr/src/postgresql; \ttar \t\t--extract \t\t--file postgresql.tar.bz2 \t\t--directory /usr/src/postgresql \t\t--strip-components 1 \t; \trm postgresql.tar.bz2; \t\tapk add --no-cache --virtual .build-deps \t\t$DOCKER_PG_LLVM_DEPS \t\tbison \t\tcoreutils \t\tdpkg-dev dpkg \t\tflex \t\tg++ \t\tgcc \t\tkrb5-dev \t\tlibc-dev \t\tlibedit-dev \t\tlibxml2-dev \t\tlibxslt-dev \t\tlinux-headers \t\tmake \t\topenldap-dev \t\topenssl-dev \t\tperl-dev \t\tperl-ipc-run \t\tperl-utils \t\tpython3-dev \t\ttcl-dev \t\tutil-linux-dev \t\tzlib-dev \t\ticu-dev \t\tlz4-dev \t\tzstd-dev \t; \t\tcd /usr/src/postgresql; \tawk '$1 == \"#define\" && $2 == \"DEFAULT_PGSOCKET_DIR\" && $3 == \"\\\"/tmp\\\"\" { $3 = \"\\\"/var/run/postgresql\\\"\"; print; next } { print }' src/include/pg_config_manual.h > src/include/pg_config_manual.h.new; \tgrep '/var/run/postgresql' src/include/pg_config_manual.h.new; \tmv src/include/pg_config_manual.h.new src/include/pg_config_manual.h; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t\texport LLVM_CONFIG=\"/usr/lib/llvm21/bin/llvm-config\"; \texport CLANG=clang-21; \t\t./configure \t\t--enable-option-checking=fatal \t\t--build=\"$gnuArch\" \t\t--enable-integer-datetimes \t\t--enable-thread-safety \t\t--enable-tap-tests \t\t--disable-rpath \t\t--with-uuid=e2fs \t\t--with-pgport=5432 \t\t--with-system-tzdata=/usr/share/zoneinfo \t\t--prefix=/usr/local \t\t--with-includes=/usr/local/include \t\t--with-libraries=/usr/local/lib \t\t--with-gssREDACTED \t\t--with-icu \t\t--with-ldap \t\t--with-libxml \t\t--with-libxslt \t\t--with-llvm \t\t--with-lz4 \t\t--with-openssl \t\t--with-perl \t\t--with-python \t\t--with-tcl \t\t--with-zstd \t; \tmake -j \"$(nproc)\" world-bin; \tmake install-world-bin; \tmake -C contrib install; \t\trunDeps=\"$( \t\tscanelf --needed --nobanner --format '%n#p' --recursive /usr/local \t\t\t| tr ',' '\\n' \t\t\t| sort -u \t\t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t\t\t| grep -v -e perl -e python -e tcl \t)\"; \tapk add --no-cache --virtual .postgresql-rundeps \t\t$runDeps \t\tbash \t\ttzdata \t\tzstd \t\ticu-data-full \t\t$([ \"$(apk --print-arch)\" != 'ppc64le' ] && echo 'nss_wrapper') \t; \tapk del --no-network .build-deps; \tcd /; \trm -rf \t\t/usr/src/postgresql \t\t/usr/local/share/doc \t\t/usr/local/share/man \t; \t\tpostgres --version # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.575358604Z",
-                "created_by": "RUN /bin/sh -c set -eux; \tcp -v /usr/local/share/postgresql/postgresql.conf.sample /usr/local/share/postgresql/postgresql.conf.sample.orig; \tsed -ri \"s!^#?(listen_addresses)\\s*=\\s*\\S+.*!\\1 = '*'!\" /usr/local/share/postgresql/postgresql.conf.sample; \tgrep -F \"listen_addresses = '*'\" /usr/local/share/postgresql/postgresql.conf.sample # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 3777 /var/run/postgresql # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "ENV PGDATA=/var/lib/postgresql/data",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 1777 \"$PGDATA\" # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "VOLUME [/var/lib/postgresql/data]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.748462865Z",
-                "created_by": "COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "RUN /bin/sh -c ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "STOPSIGNAL SIGINT",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "EXPOSE map[5432/tcp:{}]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "CMD [\"postgres\"]",
-                "empty_layer": true
-              }
-            ],
-            "content_digest": "sha256:3962158596daaef3682838cc8eb0e719ad1ce520f88e34596ce8d5de1b6330a1",
-            "env": [
-              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-              "GOSU_VERSION=1.19",
-              "LANG=en_US.utf8",
-              "PG_MAJOR=16",
-              "PG_VERSION=16.14",
-              "PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-              "DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-              "PGDATA=/var/lib/postgresql/data"
-            ],
-            "architecture": "amd64"
-          }
-        }
-      ]
-    },
-    {
       "id": "ZG9ja2VyLXByb3h5LWh1Yjo4YjhhYjA1MQ",
       "repository": "docker-proxy-hub",
       "format": "docker",
@@ -268,44 +73,6 @@
       ]
     },
     {
-      "id": "ZG9ja2VyLXByb3h5LWh1YjoxNzE1NjBhMg",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "jenkins/jenkins",
-      "version": "2.452.2-lts",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/jenkins/jenkins/manifests/2.452.2-lts",
-          "path": "/v2/jenkins/jenkins/manifests/2.452.2-lts",
-          "id": "ZG9ja2VyLXByb3h5LWh1YjpmNzZkYjZiMw",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "518f21c93894ef7401424924963d300feaa751f1",
-            "sha256": "b40d2dc5a664b52dd3e30fad8f2bd3f82bd0ef3365d656a1f39769e60717c0b6"
-          },
-          "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2025-06-20T15:33:49.908+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 3117,
-          "blobCreated": "2025-06-20T15:33:49.910+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2025-06-20T15:33:49.908+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "os": "linux",
-            "content_digest": "sha256:b40d2dc5a664b52dd3e30fad8f2bd3f82bd0ef3365d656a1f39769e60717c0b6",
-            "architecture": "amd64"
-          }
-        }
-      ]
-    },
-    {
       "id": "ZG9ja2VyLXByb3h5LWh1Yjo2NjMxMWQ3Zg",
       "repository": "docker-proxy-hub",
       "format": "docker",
@@ -336,9 +103,9 @@
           "lastVerified": null,
           "registryUrl": "nexus.example.invalid:18093",
           "docker": {
-            "totalSize": "37.20 MB",
+            "totalSize": "43.77 MB",
             "os": "linux",
-            "created": "2026-07-30T19:42:11.578231622Z",
+            "created": "2026-10-06T01:35:14.356650095Z",
             "entrypoint": [
               "docker-entrypoint.sh"
             ],
@@ -351,79 +118,79 @@
             ],
             "history": [
               {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-22T19:20:09.106506185Z",
-                "created_by": "ADD alpine-minirootfs-3.23.5-x86_64.tar.gz / # buildkit"
+                "comment": "debuerreotype 0.17",
+                "created": "2026-10-05T00:00:00Z",
+                "created_by": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1791158400'"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-22T19:20:09.106506185Z",
-                "created_by": "CMD [\"/bin/sh\"]",
+                "created": "2026-10-06T01:34:21.185598307Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tgroupadd -r -g 999 redis; \tuseradd -r -g redis -u 999 redis # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:34:23.200919869Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\ttzdata \t; \trm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ENV REDIS_VERSION=7.4.11",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:33:18.66366418Z",
-                "created_by": "RUN /bin/sh -c set -eux; \taddgroup -S -g 1000 redis; \tadduser -S -G redis -u 999 redis # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:33:19.115471305Z",
-                "created_by": "RUN /bin/sh -c set -eux; \tapk add --no-cache \t\ttzdata \t\tsetpriv \t; # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ENV REDIS_VERSION=8.10.0",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ARG REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ARG REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4 /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\twget \t\tdpkg-dev \t\tgcc \t\tlibc6-dev \t\tlibssl-dev \t\tmake \t; \t\trm -rf /var/lib/apt/lists/*; \t\twget -O redis.tar.gz \"$REDIS_DOWNLOAD_URL\"; \techo \"$REDIS_DOWNLOAD_SHA *redis.tar.gz\" | sha256sum -c -; \tmkdir -p /usr/src/redis; \ttar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; \trm redis.tar.gz; \t\tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; \tsed -ri 's!^( *createBoolConfig[(]\"protected-mode\",.*, *)1( *,.*[)],)$!\\10\\2!' /usr/src/redis/src/config.c; \tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; \t\tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \textraJemallocConfigureFlags=\"--build=$gnuArch\"; \tdpkgArch=\"$(dpkg --print-architecture)\"; \tcase \"${dpkgArch##*-}\" in \t\tamd64 | i386 | x32) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=12\" ;; \t\t*) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=16\" ;; \tesac; \textraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-hugepage=21\"; \tgrep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; \tsed -ri 's!cd jemalloc && ./configure !&'\"$extraJemallocConfigureFlags\"' !' /usr/src/redis/deps/Makefile; \tgrep -F \"cd jemalloc && ./configure $extraJemallocConfigureFlags \" /usr/src/redis/deps/Makefile; \t\texport BUILD_TLS=yes; \tmake -C /usr/src/redis -j \"$(nproc)\" all; \tmake -C /usr/src/redis install; \t\trm -r /usr/src/redis; \t\tapt-mark auto '.*' > /dev/null; \t[ -z \"$savedAptMark\" ] || apt-mark manual $savedAptMark > /dev/null; \tfind /usr/local -type f -executable -exec ldd '{}' ';' \t\t| awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -r dpkg-query --search \t\t| cut -d: -f1 \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \t\tredis-cli --version; \tredis-server --version # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.307584321Z",
+                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4 /bin/sh -c mkdir /data && chown redis:redis /data # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.307584321Z",
+                "created_by": "VOLUME [/data]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8 /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .build-deps \t\tcoreutils \t\tdpkg-dev dpkg \t\tgcc \t\tlinux-headers \t\tmake \t\tmusl-dev \t\topenssl-dev \t\tg++; \t\tarch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \tcase \"$arch\" in \t\t'amd64' | 'arm64') BUILD_WITH_MODULES=yes ;; \t\t*) echo >&2 \"Modules are NOT supported! unsupported architecture: '$arch'\"; BUILD_WITH_MODULES=no ;; \tesac; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \tapk add --no-cache --virtual .module-build-deps \t\tautoconf \t\tautomake \t\tbash \t\tbsd-compat-headers \t\tbuild-base \t\tcargo \t\tclang21 \t\tclang21-static \t\tclang21-libclang \t\tcmake \t\tcurl \t\tg++ \t\tgit \t\tlibffi-dev \t\tlibgcc \t\tlibtool \t\tllvm21-dev \t\tlld21 \t\tncurses-dev \t\topenssh \t\topenssl  \t\tpy-virtualenv \t\tpy3-cryptography \t\tpy3-pip \t\tpy3-virtualenv \t\tpython3 \t\tpython3-dev \t\trsync \t\ttar \t\tunzip \t\twhich \t\txsimd \t\txz; \tfi; \t\tpip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;\twget -O redis.tar.gz \"$REDIS_DOWNLOAD_URL\"; \techo \"$REDIS_DOWNLOAD_SHA *redis.tar.gz\" | sha256sum -c -; \tmkdir -p /usr/src/redis; \ttar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; \trm redis.tar.gz; \t\tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; \tsed -ri 's!^( *createBoolConfig[(]\"protected-mode\",.*, *)1( *,.*[)],)$!\\10\\2!' /usr/src/redis/src/config.c; \tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; \t\tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \textraJemallocConfigureFlags=\"--build=$gnuArch\"; \tdpkgArch=\"$(dpkg --print-architecture)\"; \tcase \"${dpkgArch##*-}\" in \t\tamd64 | i386 | x32) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=12\" ;; \t\t*) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=16\" ;; \tesac; \textraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-hugepage=21\"; \tgrep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; \tsed -ri 's!cd jemalloc && ./configure !&'\"$extraJemallocConfigureFlags\"' !' /usr/src/redis/deps/Makefile; \tgrep -F \"cd jemalloc && ./configure $extraJemallocConfigureFlags \" /usr/src/redis/deps/Makefile; \t\texport RUST_DYN_CRT=1; \texport PATH=\"/usr/lib/llvm21/bin:$PATH\"; \texport BUILD_TLS=yes; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \t\texport LTO=1; \t\tmake -C /usr/src/redis/modules install-rust INSTALL_RUST_TOOLCHAIN=yes; \t\tmake -C /usr/src/redis -j \"$(nproc)\" deploy; \t\tmake -C /usr/src/redis/modules uninstall-rust INSTALL_RUST_TOOLCHAIN=yes; \telse \t\tmake -C /usr/src/redis -j \"$(nproc)\" deploy redis; \tfi; \trm -r /usr/src/redis; \t\trunDeps=\"$( \t\tscanelf --needed --nobanner --format '%n#p' --recursive /usr/local \t\t\t| tr ',' '\\n' \t\t\t| sort -u \t\t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t)\"; \tapk add --no-network --virtual .redis-rundeps $runDeps; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \t\tapk del --no-network .module-build-deps; \tfi; \tapk del --no-network .build-deps; \trm -rf ~/.cache ~/.gitconfig; \t\tredis-cli --version; \tredis-server --version; # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.53453925Z",
-                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8 /bin/sh -c mkdir /data && chown redis:redis /data # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.556971494Z",
+                "created": "2026-10-06T01:35:14.333836928Z",
                 "created_by": "WORKDIR /data"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "COPY docker-entrypoint.sh /usr/local/bin/ # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "EXPOSE map[6379/tcp:{}]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "CMD [\"redis-server\"]",
                 "empty_layer": true
               }
@@ -431,7 +198,7 @@
             "content_digest": "sha256:a1e0a3b3a6cedd74d8ba44805b2497b93851a296f08a44962fedc03f1c490b47",
             "env": [
               "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-              "REDIS_VERSION=8.10.0"
+              "REDIS_VERSION=7.4.11"
             ],
             "architecture": "amd64"
           }
@@ -601,42 +368,6 @@
               "org.opencontainers.image.description": "The Ubuntu container image maintained by Canonical\n\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\n"
             },
             "architecture": "amd64"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ZG9ja2VyLXByb3h5LWh1YjoyZTJhYzE0NA",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "ubuntu/python",
-      "version": "3.10-22.04",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/ubuntu/python/manifests/3.10-22.04",
-          "path": "/v2/ubuntu/python/manifests/3.10-22.04",
-          "id": "ZG9ja2VyLXByb3h5LWh1Yjo3MTk0ZWY0NQ",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "0ee969aed584a4e67681b052293d32c3c45df741",
-            "sha256": "f744f6c512b97576a04352595e525ce17a4c06cced1cee539e6f3395589b37e5"
-          },
-          "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2025-12-08T16:49:02.873+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 493,
-          "blobCreated": "2025-12-08T16:49:02.874+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2025-12-08T16:49:02.873+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "content_digest": "sha256:f744f6c512b97576a04352595e525ce17a4c06cced1cee539e6f3395589b37e5"
           }
         }
       ]
@@ -893,42 +624,6 @@
       ]
     },
     {
-      "id": "ZG9ja2VyLXByb3h5LWh1Yjo4MWFmMTU1YQ",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "library/node",
-      "version": "22",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/node/manifests/22",
-          "path": "/v2/library/node/manifests/22",
-          "id": "ZG9ja2VyLXByb3h5LWh1YjpjYmQ1OThjMw",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "918024d5239437ff0455cf06b5e47881e5090596",
-            "sha256": "b41865bf7198f0060d60af0bb58ed20ea2c1f0364897537b599102a05526bfb6"
-          },
-          "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2026-06-24T06:40:06.739+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 6410,
-          "blobCreated": "2026-02-02T16:27:02.406+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-06-24T06:40:06.739+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "content_digest": "sha256:b41865bf7198f0060d60af0bb58ed20ea2c1f0364897537b599102a05526bfb6"
-          }
-        }
-      ]
-    },
-    {
       "id": "ZG9ja2VyLXByb3h5LWh1YjoxZmU2OGYxNA",
       "repository": "docker-proxy-hub",
       "format": "docker",
@@ -979,180 +674,175 @@
           "repository": "docker-proxy-hub",
           "format": "docker",
           "checksum": {
-            "sha1": "8f720439a8ca811d5fd5d550e0659882ca8c9047",
-            "sha256": "3a82e1f56c8f0f5616a11103ac3d47e632c3938698946a7ad26da0df1334744a"
+            "sha1": "7ac61a5e3dc0308d05cc9bda4834fce88a296902",
+            "sha256": "e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42"
           },
           "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2026-07-28T17:44:37.968+00:00",
+          "lastModified": "2026-11-08T10:57:44.647+00:00",
           "lastDownloaded": null,
           "uploader": "redacted-user",
           "uploaderIp": "0.0.0.0",
           "fileSize": 10229,
           "blobCreated": "2026-03-17T21:57:43.773+00:00",
           "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-07-28T17:44:37.968+00:00",
+          "blobUpdated": "2026-11-08T10:57:44.647+00:00",
           "blobRef": "redacted-blobref",
           "lastVerified": null,
           "registryUrl": "nexus.example.invalid:18093",
           "docker": {
-            "totalSize": "110.64 MB",
+            "totalSize": "154.97 MB",
             "os": "linux",
-            "created": "2026-07-07T17:47:20.839800572Z",
+            "created": "2026-11-05T07:29:44.528257177Z",
             "entrypoint": [
               "docker-entrypoint.sh"
             ],
             "exposedPorts": [
               "5432/tcp"
             ],
-            "workingDir": "/",
             "cmd": [
               "postgres"
             ],
             "history": [
               {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "ADD alpine-minirootfs-3.24.1-x86_64.tar.gz / # buildkit"
+                "comment": "debuerreotype 0.17",
+                "created": "2026-11-04T21:23:39Z",
+                "created_by": "# debian.sh --arch 'amd64' out/ 'trixie' '@1793827419'"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "CMD [\"/bin/sh\"]",
-                "empty_layer": true
+                "created": "2026-11-05T07:28:20.644766437Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tgroupadd -r postgres --gid=999; \tuseradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; \tinstall --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:09.702347223Z",
-                "created_by": "RUN /bin/sh -c set -eux; \taddgroup -g 70 -S postgres; \tadduser -u 70 -S -D -G postgres -H -h /var/lib/postgresql -s /bin/sh postgres; \tinstall --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql # buildkit"
+                "created": "2026-11-05T07:28:26.431433143Z",
+                "created_by": "RUN /bin/sh -c set -ex; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tgnupg \t\tless \t; \trm -rf /var/lib/apt/lists/* # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
+                "created": "2026-11-05T07:28:33.288262532Z",
                 "created_by": "ENV GOSU_VERSION=1.19",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .gosu-deps \t\tca-certificates \t\tdpkg \t\tgnupg \t; \t\tdpkgArch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \twget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \twget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc\"; \t\texport GNUPGHOME=\"$(mktemp -d)\"; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; \tgpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" /usr/local/bin/gosu.asc; \t\tapk del --no-network .gosu-deps; \t\tchmod +x /usr/local/bin/gosu; \tgosu --version; \tgosu nobody true # buildkit"
+                "created": "2026-11-05T07:28:33.288262532Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends ca-certificates wget; \trm -rf /var/lib/apt/lists/*; \tdpkgArch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \twget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \twget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc\"; \texport GNUPGHOME=\"$(mktemp -d)\"; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; \tgpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" /usr/local/bin/gosu.asc; \tapt-mark auto '.*' > /dev/null; \t[ -z \"$savedAptMark\" ] || apt-mark manual $savedAptMark > /dev/null; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \tchmod +x /usr/local/bin/gosu; \tgosu --version; \tgosu nobody true # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "RUN /bin/sh -c set -eux; ln -svf gosu /usr/local/bin/su-exec; su-exec nobody true # backwards compatibility (removed in PostgreSQL 17+) # buildkit"
+                "created": "2026-11-05T07:28:37.838320088Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tif [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then \t\tgrep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; \t\tsed -ri '/\\/usr\\/share\\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; \t\t! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; \tfi; \tapt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; \techo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; \tlocale-gen; \tlocale -a | grep 'en_US.utf8' # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
+                "created": "2026-11-05T07:28:37.838320088Z",
                 "created_by": "ENV LANG=en_US.utf8",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
+                "created": "2026-11-05T07:28:40.787541523Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tlibnss-wrapper \t\txz-utils \t\tzstd \t; \trm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:28:40.885290715Z",
                 "created_by": "RUN /bin/sh -c mkdir /docker-entrypoint-initdb.d # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_MAJOR=16",
+                "created": "2026-11-05T07:28:41.468816123Z",
+                "created_by": "RUN /bin/sh -c set -ex; \tkey='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; \texport GNUPGHOME=\"$(mktemp -d)\"; \tmkdir -p /usr/local/share/keyrings/; \tgpg --batch --keyserver keyserver.ubuntu.com --recv-keys \"$key\"; \tgpg --batch --export --armor \"$key\" > /usr/local/share/keyrings/postgres.gpg.asc; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:28:41.468816123Z",
+                "created_by": "ENV PG_MAJOR=18",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_VERSION=16.14",
+                "created": "2026-11-05T07:28:41.468816123Z",
+                "created_by": "ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
+                "created": "2026-11-05T07:28:41.468816123Z",
+                "created_by": "ENV PG_VERSION=18.6-1.pgdg13+2",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-                "empty_layer": true
+                "created": "2026-11-05T07:29:44.1231925Z",
+                "created_by": "RUN /bin/sh -c set -ex; \t\texport PYTHONDONTWRITEBYTECODE=1; \t\tdpkgArch=\"$(dpkg --print-architecture)\"; \taptRepo=\"[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR\"; \tcase \"$dpkgArch\" in \t\tamd64 | arm64 | loong64 | ppc64el) \t\t\techo \"deb $aptRepo\" > /etc/apt/sources.list.d/pgdg.list; \t\t\tapt-get update; \t\t\t;; \t\t*) \t\t\techo \"deb-src $aptRepo\" > /etc/apt/sources.list.d/pgdg.list; \t\t\t\t\t\tsavedAptMark=\"$(apt-mark showmanual)\"; \t\t\t\t\t\ttempDir=\"$(mktemp -d)\"; \t\t\tcd \"$tempDir\"; \t\t\t\t\t\tapt-get update; \t\t\tapt-get install -y --no-install-recommends dpkg-dev; \t\t\techo \"deb [ trusted=yes ] file://$tempDir ./\" > /etc/apt/sources.list.d/temp.list; \t\t\t_update_repo() { \t\t\t\tdpkg-scanpackages . > Packages; \t\t\t\tapt-get -o Acquire::GzipIndexes=false update; \t\t\t}; \t\t\t_update_repo; \t\t\t\t\t\tnproc=\"$(nproc)\"; \t\t\texport DEB_BUILD_OPTIONS=\"nocheck parallel=$nproc\"; \t\t\tapt-get build-dep -y postgresql-common-dev; \t\t\tapt-get source --compile postgresql-common-dev; \t\t\t_update_repo; \t\t\tapt-get build-dep -y \"postgresql-$PG_MAJOR=$PG_VERSION\"; \t\t\tapt-get source --compile \"postgresql-$PG_MAJOR=$PG_VERSION\"; \t\t\t\t\t\t\t\t\tapt-mark showmanual | xargs apt-mark auto > /dev/null; \t\t\tapt-mark manual $savedAptMark; \t\t\t\t\t\tls -lAFh; \t\t\t_update_repo; \t\t\tgrep '^Package: ' Packages; \t\t\tcd /; \t\t\t;; \tesac; \t\tapt-get install -y --no-install-recommends postgresql-common; \tsed -ri 's/#(create_main_cluster) .*$/\\1 = false/' /etc/postgresql-common/createcluster.conf; \tapt-get install -y --no-install-recommends \t\t\"postgresql-$PG_MAJOR=$PG_VERSION\" \t; \tif apt-get install -s \"postgresql-$PG_MAJOR-jit\" > /dev/null 2>&1; then \t\tapt-get install -y --no-install-recommends \"postgresql-$PG_MAJOR-jit=$PG_VERSION\"; \tfi; \t\trm -rf /var/lib/apt/lists/*; \t\tif [ -n \"$tempDir\" ]; then \t\tapt-get purge -y --auto-remove; \t\trm -rf \"$tempDir\" /etc/apt/sources.list.d/temp.list; \tfi; \t\tfind /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S \"$pyc\" &> /dev/null || rm -vf \"$pyc\"; done' -- '{}' +; \t\tpostgres --version # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.486302295Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\twget -O postgresql.tar.bz2 \"https://ftp.postgresql.org/pub/source/v$PG_VERSION/postgresql-$PG_VERSION.tar.bz2\"; \techo \"$PG_SHA256 *postgresql.tar.bz2\" | sha256sum -c -; \tmkdir -p /usr/src/postgresql; \ttar \t\t--extract \t\t--file postgresql.tar.bz2 \t\t--directory /usr/src/postgresql \t\t--strip-components 1 \t; \trm postgresql.tar.bz2; \t\tapk add --no-cache --virtual .build-deps \t\t$DOCKER_PG_LLVM_DEPS \t\tbison \t\tcoreutils \t\tdpkg-dev dpkg \t\tflex \t\tg++ \t\tgcc \t\tkrb5-dev \t\tlibc-dev \t\tlibedit-dev \t\tlibxml2-dev \t\tlibxslt-dev \t\tlinux-headers \t\tmake \t\topenldap-dev \t\topenssl-dev \t\tperl-dev \t\tperl-ipc-run \t\tperl-utils \t\tpython3-dev \t\ttcl-dev \t\tutil-linux-dev \t\tzlib-dev \t\ticu-dev \t\tlz4-dev \t\tzstd-dev \t; \t\tcd /usr/src/postgresql; \tawk '$1 == \"#define\" && $2 == \"DEFAULT_PGSOCKET_DIR\" && $3 == \"\\\"/tmp\\\"\" { $3 = \"\\\"/var/run/postgresql\\\"\"; print; next } { print }' src/include/pg_config_manual.h > src/include/pg_config_manual.h.new; \tgrep '/var/run/postgresql' src/include/pg_config_manual.h.new; \tmv src/include/pg_config_manual.h.new src/include/pg_config_manual.h; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t\texport LLVM_CONFIG=\"/usr/lib/llvm21/bin/llvm-config\"; \texport CLANG=clang-21; \t\t./configure \t\t--enable-option-checking=fatal \t\t--build=\"$gnuArch\" \t\t--enable-integer-datetimes \t\t--enable-thread-safety \t\t--enable-tap-tests \t\t--disable-rpath \t\t--with-uuid=e2fs \t\t--with-pgport=5432 \t\t--with-system-tzdata=/usr/share/zoneinfo \t\t--prefix=/usr/local \t\t--with-includes=/usr/local/include \t\t--with-libraries=/usr/local/lib \t\t--with-gssREDACTED \t\t--with-icu \t\t--with-ldap \t\t--with-libxml \t\t--with-libxslt \t\t--with-llvm \t\t--with-lz4 \t\t--with-openssl \t\t--with-perl \t\t--with-python \t\t--with-tcl \t\t--with-zstd \t; \tmake -j \"$(nproc)\" world-bin; \tmake install-world-bin; \tmake -C contrib install; \t\trunDeps=\"$( \t\tscanelf --needed --nobanner --format '%n#p' --recursive /usr/local \t\t\t| tr ',' '\\n' \t\t\t| sort -u \t\t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t\t\t| grep -v -e perl -e python -e tcl \t)\"; \tapk add --no-cache --virtual .postgresql-rundeps \t\t$runDeps \t\tbash \t\ttzdata \t\tzstd \t\ticu-data-full \t\t$([ \"$(apk --print-arch)\" != 'ppc64le' ] && echo 'nss_wrapper') \t; \tapk del --no-network .build-deps; \tcd /; \trm -rf \t\t/usr/src/postgresql \t\t/usr/local/share/doc \t\t/usr/local/share/man \t; \t\tpostgres --version # buildkit"
+                "created": "2026-11-05T07:29:44.252166075Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tdpkg-divert --add --rename --divert \"/usr/share/postgresql/postgresql.conf.sample.dpkg\" \"/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample\"; \tcp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; \tln -sv ../postgresql.conf.sample \"/usr/share/postgresql/$PG_MAJOR/\"; \tsed -ri \"s!^#?(listen_addresses)\\s*=\\s*\\S+.*!\\1 = '*'!\" /usr/share/postgresql/postgresql.conf.sample; \tgrep -F \"listen_addresses = '*'\" /usr/share/postgresql/postgresql.conf.sample # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.575358604Z",
-                "created_by": "RUN /bin/sh -c set -eux; \tcp -v /usr/local/share/postgresql/postgresql.conf.sample /usr/local/share/postgresql/postgresql.conf.sample.orig; \tsed -ri \"s!^#?(listen_addresses)\\s*=\\s*\\S+.*!\\1 = '*'!\" /usr/local/share/postgresql/postgresql.conf.sample; \tgrep -F \"listen_addresses = '*'\" /usr/local/share/postgresql/postgresql.conf.sample # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
+                "created": "2026-11-05T07:29:44.360388738Z",
                 "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 3777 /var/run/postgresql # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "ENV PGDATA=/var/lib/postgresql/data",
+                "created": "2026-11-05T07:29:44.360388738Z",
+                "created_by": "ENV PGDATA=/var/lib/postgresql/18/docker",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 1777 \"$PGDATA\" # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "VOLUME [/var/lib/postgresql/data]",
+                "created": "2026-11-05T07:29:44.360388738Z",
+                "created_by": "VOLUME [/var/lib/postgresql]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.748462865Z",
+                "created": "2026-11-05T07:29:44.414750467Z",
                 "created_by": "COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
+                "created": "2026-11-05T07:29:44.528257177Z",
                 "created_by": "RUN /bin/sh -c ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
+                "created": "2026-11-05T07:29:44.528257177Z",
                 "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
+                "created": "2026-11-05T07:29:44.528257177Z",
                 "created_by": "STOPSIGNAL SIGINT",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
+                "created": "2026-11-05T07:29:44.528257177Z",
                 "created_by": "EXPOSE map[5432/tcp:{}]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
+                "created": "2026-11-05T07:29:44.528257177Z",
                 "created_by": "CMD [\"postgres\"]",
                 "empty_layer": true
               }
             ],
-            "content_digest": "sha256:3a82e1f56c8f0f5616a11103ac3d47e632c3938698946a7ad26da0df1334744a",
+            "content_digest": "sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
             "env": [
-              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin",
               "GOSU_VERSION=1.19",
               "LANG=en_US.utf8",
-              "PG_MAJOR=16",
-              "PG_VERSION=16.14",
-              "PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-              "DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-              "PGDATA=/var/lib/postgresql/data"
+              "PG_MAJOR=18",
+              "PG_VERSION=18.6-1.pgdg13+2",
+              "PGDATA=/var/lib/postgresql/18/docker"
             ],
             "architecture": "amd64"
           }
@@ -1368,9 +1058,9 @@
           "lastVerified": null,
           "registryUrl": "nexus.example.invalid:18093",
           "docker": {
-            "totalSize": "37.20 MB",
+            "totalSize": "43.77 MB",
             "os": "linux",
-            "created": "2026-07-30T19:42:11.578231622Z",
+            "created": "2026-10-06T01:35:14.356650095Z",
             "entrypoint": [
               "docker-entrypoint.sh"
             ],
@@ -1383,79 +1073,79 @@
             ],
             "history": [
               {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-22T19:20:09.106506185Z",
-                "created_by": "ADD alpine-minirootfs-3.23.5-x86_64.tar.gz / # buildkit"
+                "comment": "debuerreotype 0.17",
+                "created": "2026-10-05T00:00:00Z",
+                "created_by": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1791158400'"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-22T19:20:09.106506185Z",
-                "created_by": "CMD [\"/bin/sh\"]",
+                "created": "2026-10-06T01:34:21.185598307Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tgroupadd -r -g 999 redis; \tuseradd -r -g redis -u 999 redis # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:34:23.200919869Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\ttzdata \t; \trm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ENV REDIS_VERSION=7.4.11",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:33:18.66366418Z",
-                "created_by": "RUN /bin/sh -c set -eux; \taddgroup -S -g 1000 redis; \tadduser -S -G redis -u 999 redis # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:33:19.115471305Z",
-                "created_by": "RUN /bin/sh -c set -eux; \tapk add --no-cache \t\ttzdata \t\tsetpriv \t; # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ENV REDIS_VERSION=8.10.0",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ARG REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ARG REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4 /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\twget \t\tdpkg-dev \t\tgcc \t\tlibc6-dev \t\tlibssl-dev \t\tmake \t; \t\trm -rf /var/lib/apt/lists/*; \t\twget -O redis.tar.gz \"$REDIS_DOWNLOAD_URL\"; \techo \"$REDIS_DOWNLOAD_SHA *redis.tar.gz\" | sha256sum -c -; \tmkdir -p /usr/src/redis; \ttar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; \trm redis.tar.gz; \t\tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; \tsed -ri 's!^( *createBoolConfig[(]\"protected-mode\",.*, *)1( *,.*[)],)$!\\10\\2!' /usr/src/redis/src/config.c; \tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; \t\tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \textraJemallocConfigureFlags=\"--build=$gnuArch\"; \tdpkgArch=\"$(dpkg --print-architecture)\"; \tcase \"${dpkgArch##*-}\" in \t\tamd64 | i386 | x32) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=12\" ;; \t\t*) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=16\" ;; \tesac; \textraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-hugepage=21\"; \tgrep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; \tsed -ri 's!cd jemalloc && ./configure !&'\"$extraJemallocConfigureFlags\"' !' /usr/src/redis/deps/Makefile; \tgrep -F \"cd jemalloc && ./configure $extraJemallocConfigureFlags \" /usr/src/redis/deps/Makefile; \t\texport BUILD_TLS=yes; \tmake -C /usr/src/redis -j \"$(nproc)\" all; \tmake -C /usr/src/redis install; \t\trm -r /usr/src/redis; \t\tapt-mark auto '.*' > /dev/null; \t[ -z \"$savedAptMark\" ] || apt-mark manual $savedAptMark > /dev/null; \tfind /usr/local -type f -executable -exec ldd '{}' ';' \t\t| awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -r dpkg-query --search \t\t| cut -d: -f1 \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \t\tredis-cli --version; \tredis-server --version # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.307584321Z",
+                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4 /bin/sh -c mkdir /data && chown redis:redis /data # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.307584321Z",
+                "created_by": "VOLUME [/data]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8 /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .build-deps \t\tcoreutils \t\tdpkg-dev dpkg \t\tgcc \t\tlinux-headers \t\tmake \t\tmusl-dev \t\topenssl-dev \t\tg++; \t\tarch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \tcase \"$arch\" in \t\t'amd64' | 'arm64') BUILD_WITH_MODULES=yes ;; \t\t*) echo >&2 \"Modules are NOT supported! unsupported architecture: '$arch'\"; BUILD_WITH_MODULES=no ;; \tesac; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \tapk add --no-cache --virtual .module-build-deps \t\tautoconf \t\tautomake \t\tbash \t\tbsd-compat-headers \t\tbuild-base \t\tcargo \t\tclang21 \t\tclang21-static \t\tclang21-libclang \t\tcmake \t\tcurl \t\tg++ \t\tgit \t\tlibffi-dev \t\tlibgcc \t\tlibtool \t\tllvm21-dev \t\tlld21 \t\tncurses-dev \t\topenssh \t\topenssl  \t\tpy-virtualenv \t\tpy3-cryptography \t\tpy3-pip \t\tpy3-virtualenv \t\tpython3 \t\tpython3-dev \t\trsync \t\ttar \t\tunzip \t\twhich \t\txsimd \t\txz; \tfi; \t\tpip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;\twget -O redis.tar.gz \"$REDIS_DOWNLOAD_URL\"; \techo \"$REDIS_DOWNLOAD_SHA *redis.tar.gz\" | sha256sum -c -; \tmkdir -p /usr/src/redis; \ttar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; \trm redis.tar.gz; \t\tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; \tsed -ri 's!^( *createBoolConfig[(]\"protected-mode\",.*, *)1( *,.*[)],)$!\\10\\2!' /usr/src/redis/src/config.c; \tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; \t\tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \textraJemallocConfigureFlags=\"--build=$gnuArch\"; \tdpkgArch=\"$(dpkg --print-architecture)\"; \tcase \"${dpkgArch##*-}\" in \t\tamd64 | i386 | x32) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=12\" ;; \t\t*) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=16\" ;; \tesac; \textraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-hugepage=21\"; \tgrep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; \tsed -ri 's!cd jemalloc && ./configure !&'\"$extraJemallocConfigureFlags\"' !' /usr/src/redis/deps/Makefile; \tgrep -F \"cd jemalloc && ./configure $extraJemallocConfigureFlags \" /usr/src/redis/deps/Makefile; \t\texport RUST_DYN_CRT=1; \texport PATH=\"/usr/lib/llvm21/bin:$PATH\"; \texport BUILD_TLS=yes; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \t\texport LTO=1; \t\tmake -C /usr/src/redis/modules install-rust INSTALL_RUST_TOOLCHAIN=yes; \t\tmake -C /usr/src/redis -j \"$(nproc)\" deploy; \t\tmake -C /usr/src/redis/modules uninstall-rust INSTALL_RUST_TOOLCHAIN=yes; \telse \t\tmake -C /usr/src/redis -j \"$(nproc)\" deploy redis; \tfi; \trm -r /usr/src/redis; \t\trunDeps=\"$( \t\tscanelf --needed --nobanner --format '%n#p' --recursive /usr/local \t\t\t| tr ',' '\\n' \t\t\t| sort -u \t\t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t)\"; \tapk add --no-network --virtual .redis-rundeps $runDeps; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \t\tapk del --no-network .module-build-deps; \tfi; \tapk del --no-network .build-deps; \trm -rf ~/.cache ~/.gitconfig; \t\tredis-cli --version; \tredis-server --version; # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.53453925Z",
-                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8 /bin/sh -c mkdir /data && chown redis:redis /data # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.556971494Z",
+                "created": "2026-10-06T01:35:14.333836928Z",
                 "created_by": "WORKDIR /data"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "COPY docker-entrypoint.sh /usr/local/bin/ # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "EXPOSE map[6379/tcp:{}]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "CMD [\"redis-server\"]",
                 "empty_layer": true
               }
@@ -1463,202 +1153,7 @@
             "content_digest": "sha256:2da4679295e9402100d6ddafe65705f0fefc4173ff7bd0968c1c09f14e940779",
             "env": [
               "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-              "REDIS_VERSION=8.10.0"
-            ],
-            "architecture": "amd64"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ZG9ja2VyLXByb3h5LWh1YjpjMjg2YTAwNw",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "library/postgres",
-      "version": "16",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/postgres/manifests/16",
-          "path": "/v2/library/postgres/manifests/16",
-          "id": "ZG9ja2VyLXByb3h5LWh1YjozMTA2ZDll",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "0661731f8b47440f6b9f055d962052b7a6abe82b",
-            "sha256": "5a65324fe84dc41709ff914e90b07f3e2f577073ed27bf917d4873aca0c9ec51"
-          },
-          "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2026-04-21T20:09:17.898+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 10237,
-          "blobCreated": "2026-04-21T20:09:17.899+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-04-21T20:09:17.898+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "totalSize": "110.64 MB",
-            "os": "linux",
-            "created": "2026-07-07T17:47:20.839800572Z",
-            "entrypoint": [
-              "docker-entrypoint.sh"
-            ],
-            "exposedPorts": [
-              "5432/tcp"
-            ],
-            "workingDir": "/",
-            "cmd": [
-              "postgres"
-            ],
-            "history": [
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "ADD alpine-minirootfs-3.24.1-x86_64.tar.gz / # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "CMD [\"/bin/sh\"]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:09.702347223Z",
-                "created_by": "RUN /bin/sh -c set -eux; \taddgroup -g 70 -S postgres; \tadduser -u 70 -S -D -G postgres -H -h /var/lib/postgresql -s /bin/sh postgres; \tinstall --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "ENV GOSU_VERSION=1.19",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .gosu-deps \t\tca-certificates \t\tdpkg \t\tgnupg \t; \t\tdpkgArch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \twget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \twget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc\"; \t\texport GNUPGHOME=\"$(mktemp -d)\"; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; \tgpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" /usr/local/bin/gosu.asc; \t\tapk del --no-network .gosu-deps; \t\tchmod +x /usr/local/bin/gosu; \tgosu --version; \tgosu nobody true # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "RUN /bin/sh -c set -eux; ln -svf gosu /usr/local/bin/su-exec; su-exec nobody true # backwards compatibility (removed in PostgreSQL 17+) # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "ENV LANG=en_US.utf8",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "RUN /bin/sh -c mkdir /docker-entrypoint-initdb.d # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_MAJOR=16",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_VERSION=16.14",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.486302295Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\twget -O postgresql.tar.bz2 \"https://ftp.postgresql.org/pub/source/v$PG_VERSION/postgresql-$PG_VERSION.tar.bz2\"; \techo \"$PG_SHA256 *postgresql.tar.bz2\" | sha256sum -c -; \tmkdir -p /usr/src/postgresql; \ttar \t\t--extract \t\t--file postgresql.tar.bz2 \t\t--directory /usr/src/postgresql \t\t--strip-components 1 \t; \trm postgresql.tar.bz2; \t\tapk add --no-cache --virtual .build-deps \t\t$DOCKER_PG_LLVM_DEPS \t\tbison \t\tcoreutils \t\tdpkg-dev dpkg \t\tflex \t\tg++ \t\tgcc \t\tkrb5-dev \t\tlibc-dev \t\tlibedit-dev \t\tlibxml2-dev \t\tlibxslt-dev \t\tlinux-headers \t\tmake \t\topenldap-dev \t\topenssl-dev \t\tperl-dev \t\tperl-ipc-run \t\tperl-utils \t\tpython3-dev \t\ttcl-dev \t\tutil-linux-dev \t\tzlib-dev \t\ticu-dev \t\tlz4-dev \t\tzstd-dev \t; \t\tcd /usr/src/postgresql; \tawk '$1 == \"#define\" && $2 == \"DEFAULT_PGSOCKET_DIR\" && $3 == \"\\\"/tmp\\\"\" { $3 = \"\\\"/var/run/postgresql\\\"\"; print; next } { print }' src/include/pg_config_manual.h > src/include/pg_config_manual.h.new; \tgrep '/var/run/postgresql' src/include/pg_config_manual.h.new; \tmv src/include/pg_config_manual.h.new src/include/pg_config_manual.h; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t\texport LLVM_CONFIG=\"/usr/lib/llvm21/bin/llvm-config\"; \texport CLANG=clang-21; \t\t./configure \t\t--enable-option-checking=fatal \t\t--build=\"$gnuArch\" \t\t--enable-integer-datetimes \t\t--enable-thread-safety \t\t--enable-tap-tests \t\t--disable-rpath \t\t--with-uuid=e2fs \t\t--with-pgport=5432 \t\t--with-system-tzdata=/usr/share/zoneinfo \t\t--prefix=/usr/local \t\t--with-includes=/usr/local/include \t\t--with-libraries=/usr/local/lib \t\t--with-gssREDACTED \t\t--with-icu \t\t--with-ldap \t\t--with-libxml \t\t--with-libxslt \t\t--with-llvm \t\t--with-lz4 \t\t--with-openssl \t\t--with-perl \t\t--with-python \t\t--with-tcl \t\t--with-zstd \t; \tmake -j \"$(nproc)\" world-bin; \tmake install-world-bin; \tmake -C contrib install; \t\trunDeps=\"$( \t\tscanelf --needed --nobanner --format '%n#p' --recursive /usr/local \t\t\t| tr ',' '\\n' \t\t\t| sort -u \t\t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t\t\t| grep -v -e perl -e python -e tcl \t)\"; \tapk add --no-cache --virtual .postgresql-rundeps \t\t$runDeps \t\tbash \t\ttzdata \t\tzstd \t\ticu-data-full \t\t$([ \"$(apk --print-arch)\" != 'ppc64le' ] && echo 'nss_wrapper') \t; \tapk del --no-network .build-deps; \tcd /; \trm -rf \t\t/usr/src/postgresql \t\t/usr/local/share/doc \t\t/usr/local/share/man \t; \t\tpostgres --version # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.575358604Z",
-                "created_by": "RUN /bin/sh -c set -eux; \tcp -v /usr/local/share/postgresql/postgresql.conf.sample /usr/local/share/postgresql/postgresql.conf.sample.orig; \tsed -ri \"s!^#?(listen_addresses)\\s*=\\s*\\S+.*!\\1 = '*'!\" /usr/local/share/postgresql/postgresql.conf.sample; \tgrep -F \"listen_addresses = '*'\" /usr/local/share/postgresql/postgresql.conf.sample # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 3777 /var/run/postgresql # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "ENV PGDATA=/var/lib/postgresql/data",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 1777 \"$PGDATA\" # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "VOLUME [/var/lib/postgresql/data]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.748462865Z",
-                "created_by": "COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "RUN /bin/sh -c ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "STOPSIGNAL SIGINT",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "EXPOSE map[5432/tcp:{}]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "CMD [\"postgres\"]",
-                "empty_layer": true
-              }
-            ],
-            "content_digest": "sha256:5a65324fe84dc41709ff914e90b07f3e2f577073ed27bf917d4873aca0c9ec51",
-            "env": [
-              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-              "GOSU_VERSION=1.19",
-              "LANG=en_US.utf8",
-              "PG_MAJOR=16",
-              "PG_VERSION=16.14",
-              "PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-              "DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-              "PGDATA=/var/lib/postgresql/data"
+              "REDIS_VERSION=7.4.11"
             ],
             "architecture": "amd64"
           }
@@ -1680,25 +1175,25 @@
           "repository": "docker-proxy-hub",
           "format": "docker",
           "checksum": {
-            "sha1": "d7b65bf0762ef899cfab59c01670ab398f6406a5",
-            "sha256": "c276a8b623b5db5bfac5bb4679fc30b1c5e571f23a7c322d54ccfcc20f29f0e6"
+            "sha1": "374645256cd5d050c3f3e2c890badf24b4b32e30",
+            "sha256": "eddfc4d1009e40d2ce16579a2537d78587eaf43a95152c3de245fd50bb930f38"
           },
           "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2026-08-12T20:38:59.061+00:00",
+          "lastModified": "2026-11-02T20:54:13.424+00:00",
           "lastDownloaded": null,
           "uploader": "redacted-user",
           "uploaderIp": "0.0.0.0",
-          "fileSize": 1609,
+          "fileSize": 2119,
           "blobCreated": "2026-05-16T17:40:27.009+00:00",
           "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-08-12T20:38:59.061+00:00",
+          "blobUpdated": "2026-11-02T20:54:13.424+00:00",
           "blobRef": "redacted-blobref",
           "lastVerified": null,
           "registryUrl": "nexus.example.invalid:18093",
           "docker": {
-            "totalSize": "332.80 MB",
+            "totalSize": "534.66 MB",
             "os": "linux",
-            "created": "2026-08-10T21:24:10.884461804Z",
+            "created": "2026-11-01T01:08:57.684165464Z",
             "entrypoint": [
               "/init",
               "/app/wrapper.sh"
@@ -1879,143 +1374,175 @@
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:23:55.383459114Z",
-                "created_by": "ARG GIT_BRANCH=4.3.4",
-                "empty_layer": true
+                "created": "2026-10-26T13:39:43.168813445Z",
+                "created_by": "RUN /bin/sh -c apt-get update &&     apt-get install -y --no-install-recommends       mediainfo python3 python3-pip gosu pciutils git curl gnupg ca-certificates       mesa-va-drivers mesa-vulkan-drivers libva2 libva-drm2 vainfo       zlib1g libbz2-1.0 liblzma5 &&     if [ \"$(dpkg --print-architecture)\" = \"amd64\" ]; then       curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --retry-connrefused         https://repo.jellyfin.org/jellyfin_team.gpg.key         | gpg --dearmor -o /usr/share/keyrings/jellyfin.gpg &&       printf 'Types: deb\\nURIs: https://repo.jellyfin.org/ubuntu\\nSuites: noble\\nComponents: main\\nArchitectures: amd64\\nSigned-By: /usr/share/keyrings/jellyfin.gpg\\n'         > /etc/apt/sources.list.d/jellyfin.sources &&       curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --retry-connrefused         https://repositories.intel.com/gpu/intel-graphics.key         | gpg --dearmor -o /usr/share/keyrings/intel-graphics.gpg &&       echo \"deb [arch=amd64 signed-by=/usr/share/keyrings/intel-graphics.gpg] https://repositories.intel.com/gpu/ubuntu noble unified\"         > /etc/apt/sources.list.d/intel-graphics.list &&       apt-get update &&       apt-get install -y --no-install-recommends         jellyfin-ffmpeg8         intel-media-va-driver-non-free         i965-va-driver         libmfx-gen1         libvpl2         intel-opencl-icd         ocl-icd-libopencl1;     fi &&     apt-get clean &&     rm -rf /var/lib/apt/lists/* # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:23:55.383459114Z",
-                "created_by": "ARG GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:23:55.383459114Z",
-                "created_by": "ARG BUILD_DATE=unknown",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:23:55.383459114Z",
-                "created_by": "ARG DOCKER_IMAGE_NAME=stevezzau/media_preview_generator",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:23:55.383459114Z",
-                "created_by": "RUN |4 GIT_BRANCH=4.3.4 GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708 BUILD_DATE=unknown DOCKER_IMAGE_NAME=stevezzau/media_preview_generator /bin/sh -c apt-get update &&     apt-get install -y --no-install-recommends       mediainfo python3 python3-pip gosu pciutils git curl gnupg ca-certificates       mesa-va-drivers mesa-vulkan-drivers libva2 libva-drm2 vainfo &&     if [ \"$(dpkg --print-architecture)\" = \"amd64\" ]; then       curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --retry-connrefused         https://repo.jellyfin.org/jellyfin_team.gpg.key         | gpg --dearmor -o /usr/share/keyrings/jellyfin.gpg &&       printf 'Types: deb\\nURIs: https://repo.jellyfin.org/ubuntu\\nSuites: noble\\nComponents: main\\nArchitectures: amd64\\nSigned-By: /usr/share/keyrings/jellyfin.gpg\\n'         > /etc/apt/sources.list.d/jellyfin.sources &&       curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors --retry-connrefused         https://repositories.intel.com/gpu/intel-graphics.key         | gpg --dearmor -o /usr/share/keyrings/intel-graphics.gpg &&       echo \"deb [arch=amd64 signed-by=/usr/share/keyrings/intel-graphics.gpg] https://repositories.intel.com/gpu/ubuntu noble unified\"         > /etc/apt/sources.list.d/intel-graphics.list &&       apt-get update &&       apt-get install -y --no-install-recommends         jellyfin-ffmpeg8         intel-media-va-driver-non-free         i965-va-driver         libmfx-gen1         libvpl2         intel-opencl-icd         ocl-icd-libopencl1;     fi &&     apt-get clean &&     rm -rf /var/lib/apt/lists/* # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:05.462414237Z",
+                "created": "2026-11-01T01:08:47.154622446Z",
                 "created_by": "COPY /wheels /tmp/wheels # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:05.462414237Z",
+                "created": "2026-11-01T01:08:57.078811025Z",
                 "created_by": "ENV PIP_BREAK_SYSTEM_PACKAGES=1",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.651678341Z",
-                "created_by": "RUN |4 GIT_BRANCH=4.3.4 GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708 BUILD_DATE=unknown DOCKER_IMAGE_NAME=stevezzau/media_preview_generator /bin/sh -c pip3 install --no-cache-dir --no-index /tmp/wheels/*.whl     --ignore-installed blinker &&     rm -rf /tmp/wheels # buildkit"
+                "created": "2026-11-01T01:08:57.078811025Z",
+                "created_by": "RUN /bin/sh -c pip3 install --no-cache-dir --no-index /tmp/wheels/*.whl     --ignore-installed blinker &&     rm -rf /tmp/wheels # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.677536597Z",
+                "created": "2026-11-01T01:08:57.236626671Z",
+                "created_by": "COPY /opt/ffmpeg-loudness /opt/ffmpeg-loudness # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.279954269Z",
+                "created_by": "RUN /bin/sh -c /opt/ffmpeg-loudness/bin/ffmpeg -version >/dev/null # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.31136888Z",
+                "created_by": "COPY /models/ch_PP-OCRv4_det_infer.onnx /app/models/ch_PP-OCRv4_det_infer.onnx # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.356324707Z",
+                "created_by": "COPY /models/latin_PP-OCRv5_rec_mobile.onnx /app/models/latin_PP-OCRv5_rec_mobile.onnx # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.368473926Z",
                 "created_by": "COPY docker-init-user.sh /etc/s6-overlay/s6-rc.d/init-adduser/run # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.714048892Z",
-                "created_by": "RUN |4 GIT_BRANCH=4.3.4 GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708 BUILD_DATE=unknown DOCKER_IMAGE_NAME=stevezzau/media_preview_generator /bin/sh -c chmod +x /etc/s6-overlay/s6-rc.d/init-adduser/run # buildkit"
+                "created": "2026-11-01T01:08:57.409499067Z",
+                "created_by": "RUN /bin/sh -c chmod +x /etc/s6-overlay/s6-rc.d/init-adduser/run # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.725425051Z",
+                "created": "2026-11-01T01:08:57.422423131Z",
                 "created_by": "COPY docker-init-dri-by-path.sh /etc/s6-overlay/s6-rc.d/init-dri-by-path/run # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.767591589Z",
-                "created_by": "RUN |4 GIT_BRANCH=4.3.4 GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708 BUILD_DATE=unknown DOCKER_IMAGE_NAME=stevezzau/media_preview_generator /bin/sh -c chmod +x /etc/s6-overlay/s6-rc.d/init-dri-by-path/run &&     echo oneshot > /etc/s6-overlay/s6-rc.d/init-dri-by-path/type &&     echo /etc/s6-overlay/s6-rc.d/init-dri-by-path/run         > /etc/s6-overlay/s6-rc.d/init-dri-by-path/up &&     mkdir -p /etc/s6-overlay/s6-rc.d/init-dri-by-path/dependencies.d &&     touch /etc/s6-overlay/s6-rc.d/init-dri-by-path/dependencies.d/init-adduser &&     touch /etc/s6-overlay/s6-rc.d/init-device-perms/dependencies.d/init-dri-by-path &&     touch /etc/s6-overlay/s6-rc.d/user/contents.d/init-dri-by-path # buildkit"
+                "created": "2026-11-01T01:08:57.470589235Z",
+                "created_by": "RUN /bin/sh -c chmod +x /etc/s6-overlay/s6-rc.d/init-dri-by-path/run &&     echo oneshot > /etc/s6-overlay/s6-rc.d/init-dri-by-path/type &&     echo /etc/s6-overlay/s6-rc.d/init-dri-by-path/run         > /etc/s6-overlay/s6-rc.d/init-dri-by-path/up &&     mkdir -p /etc/s6-overlay/s6-rc.d/init-dri-by-path/dependencies.d &&     touch /etc/s6-overlay/s6-rc.d/init-dri-by-path/dependencies.d/init-adduser &&     touch /etc/s6-overlay/s6-rc.d/init-device-perms/dependencies.d/init-dri-by-path &&     touch /etc/s6-overlay/s6-rc.d/user/contents.d/init-dri-by-path # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.776061737Z",
+                "created": "2026-11-01T01:08:57.483776986Z",
                 "created_by": "WORKDIR /app"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.776061737Z",
-                "created_by": "ENV GIT_BRANCH=4.3.4 GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708 BUILD_DATE=unknown DOCKER_IMAGE_NAME=stevezzau/media_preview_generator",
+                "created": "2026-11-01T01:08:57.483776986Z",
+                "created_by": "ARG GIT_BRANCH=5.2.3",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.784112583Z",
+                "created": "2026-11-01T01:08:57.483776986Z",
+                "created_by": "ARG GIT_SHA=49fd9f6592d7b74139d31075a75f83bdf1a3bb28",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.483776986Z",
+                "created_by": "ARG BUILD_DATE=2026-10-31T23:50:27Z",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.483776986Z",
+                "created_by": "ARG DOCKER_IMAGE_NAME=stevezzau/media_preview_generator",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.483776986Z",
+                "created_by": "ENV GIT_BRANCH=5.2.3 GIT_SHA=49fd9f6592d7b74139d31075a75f83bdf1a3bb28 BUILD_DATE=2026-10-31T23:50:27Z DOCKER_IMAGE_NAME=stevezzau/media_preview_generator",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.496616504Z",
                 "created_by": "COPY pyproject.toml ./ # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.805753737Z",
+                "created": "2026-11-01T01:08:57.576377455Z",
                 "created_by": "COPY media_preview_generator/ ./media_preview_generator/ # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.814465252Z",
+                "created": "2026-11-01T01:08:57.590802213Z",
                 "created_by": "COPY wrapper.sh /app/wrapper.sh # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.849976244Z",
-                "created_by": "RUN |4 GIT_BRANCH=4.3.4 GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708 BUILD_DATE=unknown DOCKER_IMAGE_NAME=stevezzau/media_preview_generator /bin/sh -c chmod +x /app/wrapper.sh # buildkit"
+                "created": "2026-11-01T01:08:57.633983484Z",
+                "created_by": "RUN |4 GIT_BRANCH=5.2.3 GIT_SHA=49fd9f6592d7b74139d31075a75f83bdf1a3bb28 BUILD_DATE=2026-10-31T23:50:27Z DOCKER_IMAGE_NAME=stevezzau/media_preview_generator /bin/sh -c chmod +x /app/wrapper.sh # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.884461804Z",
-                "created_by": "RUN |4 GIT_BRANCH=4.3.4 GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708 BUILD_DATE=unknown DOCKER_IMAGE_NAME=stevezzau/media_preview_generator /bin/sh -c printf '{\"branch\": \"%s\", \"sha\": \"%s\", \"built\": \"%s\"}\\n'         \"${GIT_BRANCH}\" \"${GIT_SHA}\" \"${BUILD_DATE}\"         > /app/build_info.json # buildkit"
+                "created": "2026-11-01T01:08:57.684165464Z",
+                "created_by": "RUN |4 GIT_BRANCH=5.2.3 GIT_SHA=49fd9f6592d7b74139d31075a75f83bdf1a3bb28 BUILD_DATE=2026-10-31T23:50:27Z DOCKER_IMAGE_NAME=stevezzau/media_preview_generator /bin/sh -c printf '{\"branch\": \"%s\", \"sha\": \"%s\", \"built\": \"%s\"}\\n'         \"${GIT_BRANCH}\" \"${GIT_SHA}\" \"${BUILD_DATE}\"         > /app/build_info.json # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.884461804Z",
+                "created": "2026-11-01T01:08:57.684165464Z",
                 "created_by": "ENV PUID=1000 PGID=1000 ATTACHED_DEVICES_PERMS=/dev/dri -type c",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.884461804Z",
+                "created": "2026-11-01T01:08:57.684165464Z",
                 "created_by": "ENV S6_KEEP_ENV=1",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.884461804Z",
+                "created": "2026-11-01T01:08:57.684165464Z",
                 "created_by": "EXPOSE [8080/tcp]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.884461804Z",
-                "created_by": "HEALTHCHECK {Test:[CMD-SHELL exec python3 -c \"import urllib.request, os; urllib.request.urlopen('http://localhost:' + os.environ.get('WEB_PORT', '8080') + '/REDACTED/health', timeout=5)\"] Interval:30s Timeout:10s StartPeriod:15s StartInterval:0s Retries:3}",
+                "created": "2026-11-01T01:08:57.684165464Z",
+                "created_by": "HEALTHCHECK {Test:[CMD-SHELL exec python3 -c \"import urllib.request, os; e = os.environ; node = (e.get('MODE') or '').strip().lower() == 'node'; read = lambda n: (open(e['FILE__' + n], encoding='utf-8-sig').read().strip() if node and e.get('FILE__' + n) else '') or e.get(n, '').strip(); port = read('NODE_PORT') or read('AGENT_PORT') or '9494'; host = read('NODE_HOST') if node else 'localhost'; host = {'': '127.0.0.1', '0.0.0.0': '127.0.0.1', '::': '::1'}.get(host, host); urllib.request.urlopen('http://' + ('[' + host + ']' if ':' in host else host) + ':' + (port + '/v1/health' if node else (e.get('WEB_PORT') or '8080') + '/api/health'), timeout=5)\"] Interval:30s Timeout:10s StartPeriod:15s StartInterval:0s Retries:3}",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.884461804Z",
+                "created": "2026-11-01T01:08:57.684165464Z",
+                "created_by": "ARG SETUPTOOLS_SCM_PRETEND_VERSION=5.2.3",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.684165464Z",
+                "created_by": "LABEL maintainer=stevezau build_version=Media Preview Generator 5.2.3 (49fd9f6592d7b74139d31075a75f83bdf1a3bb28) org.opencontainers.image.title=Media Preview Generator org.opencontainers.image.description=GPU previews, intro/credits and shared results for Plex, Emby and Jellyfin org.opencontainers.image.authors=stevezau org.opencontainers.image.vendor=stevezau org.opencontainers.image.licenses=MIT org.opencontainers.image.url=https://mediapreviewgenerator.dev org.opencontainers.image.documentation=https://mediapreviewgenerator.dev org.opencontainers.image.source=https://github.com/stevezau/media_preview_generator org.opencontainers.image.version=5.2.3 org.opencontainers.image.revision=49fd9f6592d7b74139d31075a75f83bdf1a3bb28 org.opencontainers.image.ref.name=5.2.3 org.opencontainers.image.created=2026-10-31T23:50:27Z",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-01T01:08:57.684165464Z",
                 "created_by": "ENTRYPOINT [\"/init\" \"/app/wrapper.sh\"]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-08-10T21:24:10.884461804Z",
+                "created": "2026-11-01T01:08:57.684165464Z",
                 "created_by": "CMD []",
                 "empty_layer": true
               }
             ],
-            "content_digest": "sha256:c276a8b623b5db5bfac5bb4679fc30b1c5e571f23a7c322d54ccfcc20f29f0e6",
+            "content_digest": "sha256:eddfc4d1009e40d2ce16579a2537d78587eaf43a95152c3de245fd50bb930f38",
             "env": [
               "PATH=/lsiopy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
               "HOME=/root",
@@ -2030,9 +1557,9 @@
               "NVIDIA_DRIVER_CAPABILITIES=compute,video,utility",
               "NVIDIA_VISIBLE_DEVICES=all",
               "PIP_BREAK_SYSTEM_PACKAGES=1",
-              "GIT_BRANCH=4.3.4",
-              "GIT_SHA=efb3965d8e1307f83ba69bc6e9b2f1930e628708",
-              "BUILD_DATE=unknown",
+              "GIT_BRANCH=5.2.3",
+              "GIT_SHA=49fd9f6592d7b74139d31075a75f83bdf1a3bb28",
+              "BUILD_DATE=2026-10-31T23:50:27Z",
               "DOCKER_IMAGE_NAME=stevezzau/media_preview_generator",
               "PUID=1000",
               "PGID=1000",
@@ -2040,20 +1567,20 @@
               "S6_KEEP_ENV=1"
             ],
             "labels": {
-              "maintainer": "thelamer",
-              "build_version": "Linuxserver.io version:- 8.1.2-cli-ls73 Build-date:- 2026-07-10T02:44:18+00:00",
-              "org.opencontainers.image.url": "https://github.com/linuxserver/docker-ffmpeg/packages",
-              "org.opencontainers.image.title": "Ffmpeg",
-              "org.opencontainers.image.source": "https://github.com/linuxserver/docker-ffmpeg",
-              "org.opencontainers.image.vendor": "linuxserver.io",
-              "org.opencontainers.image.authors": "linuxserver.io",
-              "org.opencontainers.image.created": "2026-07-10T02:44:18+00:00",
-              "org.opencontainers.image.version": "8.1.2-cli-ls73",
-              "org.opencontainers.image.licenses": "GPL-3.0-only",
-              "org.opencontainers.image.ref.name": "1ec71ba7e7b363aa5dde4eb86fe14a4813f6d7fd",
-              "org.opencontainers.image.revision": "1ec71ba7e7b363aa5dde4eb86fe14a4813f6d7fd",
-              "org.opencontainers.image.description": "A complete, cross-platform solution to record, convert and stream audio and video.",
-              "org.opencontainers.image.documentation": "https://docs.linuxserver.io/images/docker-ffmpeg"
+              "maintainer": "stevezau",
+              "build_version": "Media Preview Generator 5.2.3 (49fd9f6592d7b74139d31075a75f83bdf1a3bb28)",
+              "org.opencontainers.image.url": "https://mediapreviewgenerator.dev",
+              "org.opencontainers.image.title": "Media Preview Generator",
+              "org.opencontainers.image.source": "https://github.com/stevezau/media_preview_generator",
+              "org.opencontainers.image.vendor": "stevezau",
+              "org.opencontainers.image.authors": "stevezau",
+              "org.opencontainers.image.created": "2026-10-31T23:50:27Z",
+              "org.opencontainers.image.version": "5.2.3",
+              "org.opencontainers.image.licenses": "MIT",
+              "org.opencontainers.image.ref.name": "5.2.3",
+              "org.opencontainers.image.revision": "49fd9f6592d7b74139d31075a75f83bdf1a3bb28",
+              "org.opencontainers.image.description": "GPU previews, intro/credits and shared results for Plex, Emby and Jellyfin",
+              "org.opencontainers.image.documentation": "https://mediapreviewgenerator.dev"
             },
             "architecture": "arm64"
           }
@@ -2075,23 +1602,39 @@
           "repository": "docker-proxy-hub",
           "format": "docker",
           "checksum": {
-            "sha1": "a27cc5c10e339211e20fc97e07963368736fc106",
-            "sha256": "1487d0af5f52b4ba31c7e465126ee2123fe3f2305d638e7827681e7cf6c83d5e"
+            "sha1": "9c9dbff130b220c17011732addd6d49ae875b8be",
+            "sha256": "fd7dc98638c8e305f4dc34e979f1c0fdfdcaeb0fbf8fcff77ae834b6da3d7e6e"
           },
           "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2026-05-21T19:13:44.003+00:00",
+          "lastModified": "2026-10-01T13:39:48.679+00:00",
           "lastDownloaded": null,
           "uploader": "redacted-user",
           "uploaderIp": "0.0.0.0",
           "fileSize": 9535,
           "blobCreated": "2026-05-21T19:13:44.005+00:00",
           "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-05-21T19:13:44.003+00:00",
+          "blobUpdated": "2026-10-01T13:39:48.679+00:00",
           "blobRef": "redacted-blobref",
           "lastVerified": null,
           "registryUrl": "nexus.example.invalid:18093",
           "docker": {
-            "content_digest": "sha256:1487d0af5f52b4ba31c7e465126ee2123fe3f2305d638e7827681e7cf6c83d5e"
+            "totalSize": "2.12 MB",
+            "os": "linux",
+            "created": "2026-05-13T02:21:49Z",
+            "cmd": [
+              "sh"
+            ],
+            "history": [
+              {
+                "created": "2026-05-13T02:21:49Z",
+                "created_by": "BusyBox 1.38.0 (glibc), Debian 13"
+              }
+            ],
+            "content_digest": "sha256:fd7dc98638c8e305f4dc34e979f1c0fdfdcaeb0fbf8fcff77ae834b6da3d7e6e",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "architecture": "amd64"
           }
         }
       ]
@@ -2128,237 +1671,6 @@
           "registryUrl": "nexus.example.invalid:18093",
           "docker": {
             "content_digest": "sha256:68c17706a6f1dc551e6d389fc8773b108d4e1d6d65ad976abc17bca54d3b6b2f"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ZG9ja2VyLXByb3h5LWh1Yjo0ZTExNTA1OA",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "library/postgres",
-      "version": "17-alpine",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/postgres/manifests/17-alpine",
-          "path": "/v2/library/postgres/manifests/17-alpine",
-          "id": "ZG9ja2VyLXByb3h5LWh1YjpjNWQ1ZjJjYQ",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "7402206db92988244034ef2d7aa59541990bca7e",
-            "sha256": "742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193"
-          },
-          "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2026-07-27T09:02:19.224+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 10301,
-          "blobCreated": "2026-06-04T20:49:40.146+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-07-27T09:02:19.224+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "totalSize": "110.64 MB",
-            "os": "linux",
-            "created": "2026-07-07T17:47:20.839800572Z",
-            "entrypoint": [
-              "docker-entrypoint.sh"
-            ],
-            "exposedPorts": [
-              "5432/tcp"
-            ],
-            "workingDir": "/",
-            "cmd": [
-              "postgres"
-            ],
-            "history": [
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "ADD alpine-minirootfs-3.24.1-x86_64.tar.gz / # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "CMD [\"/bin/sh\"]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:09.702347223Z",
-                "created_by": "RUN /bin/sh -c set -eux; \taddgroup -g 70 -S postgres; \tadduser -u 70 -S -D -G postgres -H -h /var/lib/postgresql -s /bin/sh postgres; \tinstall --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "ENV GOSU_VERSION=1.19",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .gosu-deps \t\tca-certificates \t\tdpkg \t\tgnupg \t; \t\tdpkgArch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \twget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \twget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc\"; \t\texport GNUPGHOME=\"$(mktemp -d)\"; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; \tgpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" /usr/local/bin/gosu.asc; \t\tapk del --no-network .gosu-deps; \t\tchmod +x /usr/local/bin/gosu; \tgosu --version; \tgosu nobody true # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "RUN /bin/sh -c set -eux; ln -svf gosu /usr/local/bin/su-exec; su-exec nobody true # backwards compatibility (removed in PostgreSQL 17+) # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "ENV LANG=en_US.utf8",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "RUN /bin/sh -c mkdir /docker-entrypoint-initdb.d # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_MAJOR=16",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_VERSION=16.14",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.486302295Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\twget -O postgresql.tar.bz2 \"https://ftp.postgresql.org/pub/source/v$PG_VERSION/postgresql-$PG_VERSION.tar.bz2\"; \techo \"$PG_SHA256 *postgresql.tar.bz2\" | sha256sum -c -; \tmkdir -p /usr/src/postgresql; \ttar \t\t--extract \t\t--file postgresql.tar.bz2 \t\t--directory /usr/src/postgresql \t\t--strip-components 1 \t; \trm postgresql.tar.bz2; \t\tapk add --no-cache --virtual .build-deps \t\t$DOCKER_PG_LLVM_DEPS \t\tbison \t\tcoreutils \t\tdpkg-dev dpkg \t\tflex \t\tg++ \t\tgcc \t\tkrb5-dev \t\tlibc-dev \t\tlibedit-dev \t\tlibxml2-dev \t\tlibxslt-dev \t\tlinux-headers \t\tmake \t\topenldap-dev \t\topenssl-dev \t\tperl-dev \t\tperl-ipc-run \t\tperl-utils \t\tpython3-dev \t\ttcl-dev \t\tutil-linux-dev \t\tzlib-dev \t\ticu-dev \t\tlz4-dev \t\tzstd-dev \t; \t\tcd /usr/src/postgresql; \tawk '$1 == \"#define\" && $2 == \"DEFAULT_PGSOCKET_DIR\" && $3 == \"\\\"/tmp\\\"\" { $3 = \"\\\"/var/run/postgresql\\\"\"; print; next } { print }' src/include/pg_config_manual.h > src/include/pg_config_manual.h.new; \tgrep '/var/run/postgresql' src/include/pg_config_manual.h.new; \tmv src/include/pg_config_manual.h.new src/include/pg_config_manual.h; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t\texport LLVM_CONFIG=\"/usr/lib/llvm21/bin/llvm-config\"; \texport CLANG=clang-21; \t\t./configure \t\t--enable-option-checking=fatal \t\t--build=\"$gnuArch\" \t\t--enable-integer-datetimes \t\t--enable-thread-safety \t\t--enable-tap-tests \t\t--disable-rpath \t\t--with-uuid=e2fs \t\t--with-pgport=5432 \t\t--with-system-tzdata=/usr/share/zoneinfo \t\t--prefix=/usr/local \t\t--with-includes=/usr/local/include \t\t--with-libraries=/usr/local/lib \t\t--with-gssREDACTED \t\t--with-icu \t\t--with-ldap \t\t--with-libxml \t\t--with-libxslt \t\t--with-llvm \t\t--with-lz4 \t\t--with-openssl \t\t--with-perl \t\t--with-python \t\t--with-tcl \t\t--with-zstd \t; \tmake -j \"$(nproc)\" world-bin; \tmake install-world-bin; \tmake -C contrib install; \t\trunDeps=\"$( \t\tscanelf --needed --nobanner --format '%n#p' --recursive /usr/local \t\t\t| tr ',' '\\n' \t\t\t| sort -u \t\t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t\t\t| grep -v -e perl -e python -e tcl \t)\"; \tapk add --no-cache --virtual .postgresql-rundeps \t\t$runDeps \t\tbash \t\ttzdata \t\tzstd \t\ticu-data-full \t\t$([ \"$(apk --print-arch)\" != 'ppc64le' ] && echo 'nss_wrapper') \t; \tapk del --no-network .build-deps; \tcd /; \trm -rf \t\t/usr/src/postgresql \t\t/usr/local/share/doc \t\t/usr/local/share/man \t; \t\tpostgres --version # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.575358604Z",
-                "created_by": "RUN /bin/sh -c set -eux; \tcp -v /usr/local/share/postgresql/postgresql.conf.sample /usr/local/share/postgresql/postgresql.conf.sample.orig; \tsed -ri \"s!^#?(listen_addresses)\\s*=\\s*\\S+.*!\\1 = '*'!\" /usr/local/share/postgresql/postgresql.conf.sample; \tgrep -F \"listen_addresses = '*'\" /usr/local/share/postgresql/postgresql.conf.sample # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 3777 /var/run/postgresql # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "ENV PGDATA=/var/lib/postgresql/data",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 1777 \"$PGDATA\" # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "VOLUME [/var/lib/postgresql/data]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.748462865Z",
-                "created_by": "COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "RUN /bin/sh -c ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "STOPSIGNAL SIGINT",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "EXPOSE map[5432/tcp:{}]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "CMD [\"postgres\"]",
-                "empty_layer": true
-              }
-            ],
-            "content_digest": "sha256:742f40ea20b9ff2ff31db5458d127452988a2164df9e17441e191f3b72252193",
-            "env": [
-              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-              "GOSU_VERSION=1.19",
-              "LANG=en_US.utf8",
-              "PG_MAJOR=16",
-              "PG_VERSION=16.14",
-              "PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-              "DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-              "PGDATA=/var/lib/postgresql/data"
-            ],
-            "architecture": "amd64"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ZG9ja2VyLXByb3h5LWh1YjplYzQ4Y2ExMg",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "library/node",
-      "version": "16-buster-slim",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/node/manifests/16-buster-slim",
-          "path": "/v2/library/node/manifests/16-buster-slim",
-          "id": "ZG9ja2VyLXByb3h5LWh1YjpmODY5NGI0Nw",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "ff8459a2ef218a0ac7f62051487b476d61a548b7",
-            "sha256": "3ebf2875c188d22939c6ab080cfb1a4a6248cc86bae600ea8e2326aa03acdb8f"
-          },
-          "contentType": "application/vnd.docker.distribution.manifest.list.v2+json",
-          "lastModified": "2026-06-15T16:30:33.600+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 776,
-          "blobCreated": "2026-06-15T16:30:33.602+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-06-15T16:30:33.600+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "content_digest": "sha256:3ebf2875c188d22939c6ab080cfb1a4a6248cc86bae600ea8e2326aa03acdb8f"
           }
         }
       ]
@@ -2537,82 +1849,6 @@
               "maintainer": "NGINX Docker Maintainers <docker-maint@nginx.com>"
             },
             "architecture": "amd64"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ZG9ja2VyLXByb3h5LWh1YjpkOTljMDBhOQ",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "docker/dockerfile",
-      "version": "1",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/docker/dockerfile/manifests/1",
-          "path": "/v2/docker/dockerfile/manifests/1",
-          "id": "ZG9ja2VyLXByb3h5LWh1YjplMjlkM2M0Zg",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "079ca66949cb47b65386105ec9a24ac3a7a6cc59",
-            "sha256": "87999aa3d42bdc6bea60565083ee17e86d1f3339802f543c0d03998580f9cb89"
-          },
-          "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2026-07-27T20:49:25.887+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 9078,
-          "blobCreated": "2026-07-27T20:49:25.888+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-07-27T20:49:25.887+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "totalSize": "12.35 MB",
-            "os": "linux",
-            "created": "2026-05-13T12:42:22.675070794Z",
-            "entrypoint": [
-              "/bin/dockerfile-frontend"
-            ],
-            "workingDir": "/",
-            "history": [
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-05-13T12:42:22.675070794Z",
-                "created_by": "LABEL moby.buildkit.frontend.network.none=true",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-05-13T12:42:22.675070794Z",
-                "created_by": "LABEL moby.buildkit.frontend.caps=moby.buildkit.frontend.inputs,moby.buildkit.frontend.subrequests,moby.buildkit.frontend.contexts,moby.buildkit.frontend.gitquerystring",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-05-13T12:42:22.675070794Z",
-                "created_by": "COPY /dockerfile-frontend /bin/dockerfile-frontend # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-05-13T12:42:22.675070794Z",
-                "created_by": "ENTRYPOINT [\"/bin/dockerfile-frontend\"]",
-                "empty_layer": true
-              }
-            ],
-            "content_digest": "sha256:87999aa3d42bdc6bea60565083ee17e86d1f3339802f543c0d03998580f9cb89",
-            "env": [
-              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-            ],
-            "labels": {
-              "moby.buildkit.frontend.caps": "moby.buildkit.frontend.inputs,moby.buildkit.frontend.subrequests,moby.buildkit.frontend.contexts,moby.buildkit.frontend.gitquerystring",
-              "moby.buildkit.frontend.network.none": "true"
-            },
-            "architecture": "mips64"
           }
         }
       ]
@@ -3141,9 +2377,9 @@
           "lastVerified": null,
           "registryUrl": "nexus.example.invalid:18093",
           "docker": {
-            "totalSize": "37.20 MB",
+            "totalSize": "43.77 MB",
             "os": "linux",
-            "created": "2026-07-30T19:42:11.578231622Z",
+            "created": "2026-10-06T01:35:14.356650095Z",
             "entrypoint": [
               "docker-entrypoint.sh"
             ],
@@ -3156,79 +2392,79 @@
             ],
             "history": [
               {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-22T19:20:09.106506185Z",
-                "created_by": "ADD alpine-minirootfs-3.23.5-x86_64.tar.gz / # buildkit"
+                "comment": "debuerreotype 0.17",
+                "created": "2026-10-05T00:00:00Z",
+                "created_by": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1791158400'"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-22T19:20:09.106506185Z",
-                "created_by": "CMD [\"/bin/sh\"]",
+                "created": "2026-10-06T01:34:21.185598307Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tgroupadd -r -g 999 redis; \tuseradd -r -g redis -u 999 redis # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:34:23.200919869Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\ttzdata \t; \trm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ENV REDIS_VERSION=7.4.11",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:33:18.66366418Z",
-                "created_by": "RUN /bin/sh -c set -eux; \taddgroup -S -g 1000 redis; \tadduser -S -G redis -u 999 redis # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:33:19.115471305Z",
-                "created_by": "RUN /bin/sh -c set -eux; \tapk add --no-cache \t\ttzdata \t\tsetpriv \t; # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ENV REDIS_VERSION=8.10.0",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "ARG REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "ARG REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8",
+                "created": "2026-10-06T01:35:14.200189692Z",
+                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4 /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\twget \t\tdpkg-dev \t\tgcc \t\tlibc6-dev \t\tlibssl-dev \t\tmake \t; \t\trm -rf /var/lib/apt/lists/*; \t\twget -O redis.tar.gz \"$REDIS_DOWNLOAD_URL\"; \techo \"$REDIS_DOWNLOAD_SHA *redis.tar.gz\" | sha256sum -c -; \tmkdir -p /usr/src/redis; \ttar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; \trm redis.tar.gz; \t\tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; \tsed -ri 's!^( *createBoolConfig[(]\"protected-mode\",.*, *)1( *,.*[)],)$!\\10\\2!' /usr/src/redis/src/config.c; \tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; \t\tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \textraJemallocConfigureFlags=\"--build=$gnuArch\"; \tdpkgArch=\"$(dpkg --print-architecture)\"; \tcase \"${dpkgArch##*-}\" in \t\tamd64 | i386 | x32) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=12\" ;; \t\t*) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=16\" ;; \tesac; \textraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-hugepage=21\"; \tgrep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; \tsed -ri 's!cd jemalloc && ./configure !&'\"$extraJemallocConfigureFlags\"' !' /usr/src/redis/deps/Makefile; \tgrep -F \"cd jemalloc && ./configure $extraJemallocConfigureFlags \" /usr/src/redis/deps/Makefile; \t\texport BUILD_TLS=yes; \tmake -C /usr/src/redis -j \"$(nproc)\" all; \tmake -C /usr/src/redis install; \t\trm -r /usr/src/redis; \t\tapt-mark auto '.*' > /dev/null; \t[ -z \"$savedAptMark\" ] || apt-mark manual $savedAptMark > /dev/null; \tfind /usr/local -type f -executable -exec ldd '{}' ';' \t\t| awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -r dpkg-query --search \t\t| cut -d: -f1 \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \t\tredis-cli --version; \tredis-server --version # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.307584321Z",
+                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.11.tar.gz REDIS_DOWNLOAD_SHA=e973da69febfea096ab94690b44bf976482788a1b5e070df373b4f27697d57d4 /bin/sh -c mkdir /data && chown redis:redis /data # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:35:14.307584321Z",
+                "created_by": "VOLUME [/data]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.43949575Z",
-                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8 /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .build-deps \t\tcoreutils \t\tdpkg-dev dpkg \t\tgcc \t\tlinux-headers \t\tmake \t\tmusl-dev \t\topenssl-dev \t\tg++; \t\tarch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \tcase \"$arch\" in \t\t'amd64' | 'arm64') BUILD_WITH_MODULES=yes ;; \t\t*) echo >&2 \"Modules are NOT supported! unsupported architecture: '$arch'\"; BUILD_WITH_MODULES=no ;; \tesac; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \tapk add --no-cache --virtual .module-build-deps \t\tautoconf \t\tautomake \t\tbash \t\tbsd-compat-headers \t\tbuild-base \t\tcargo \t\tclang21 \t\tclang21-static \t\tclang21-libclang \t\tcmake \t\tcurl \t\tg++ \t\tgit \t\tlibffi-dev \t\tlibgcc \t\tlibtool \t\tllvm21-dev \t\tlld21 \t\tncurses-dev \t\topenssh \t\topenssl  \t\tpy-virtualenv \t\tpy3-cryptography \t\tpy3-pip \t\tpy3-virtualenv \t\tpython3 \t\tpython3-dev \t\trsync \t\ttar \t\tunzip \t\twhich \t\txsimd \t\txz; \tfi; \t\tpip install -q --upgrade setuptools &&  pip install -q --upgrade pip && PIP_BREAK_SYSTEM_PACKAGES=1 pip install -q addict toml jinja2 ramp-packer ;\twget -O redis.tar.gz \"$REDIS_DOWNLOAD_URL\"; \techo \"$REDIS_DOWNLOAD_SHA *redis.tar.gz\" | sha256sum -c -; \tmkdir -p /usr/src/redis; \ttar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; \trm redis.tar.gz; \t\tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; \tsed -ri 's!^( *createBoolConfig[(]\"protected-mode\",.*, *)1( *,.*[)],)$!\\10\\2!' /usr/src/redis/src/config.c; \tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; \t\tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \textraJemallocConfigureFlags=\"--build=$gnuArch\"; \tdpkgArch=\"$(dpkg --print-architecture)\"; \tcase \"${dpkgArch##*-}\" in \t\tamd64 | i386 | x32) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=12\" ;; \t\t*) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=16\" ;; \tesac; \textraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-hugepage=21\"; \tgrep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; \tsed -ri 's!cd jemalloc && ./configure !&'\"$extraJemallocConfigureFlags\"' !' /usr/src/redis/deps/Makefile; \tgrep -F \"cd jemalloc && ./configure $extraJemallocConfigureFlags \" /usr/src/redis/deps/Makefile; \t\texport RUST_DYN_CRT=1; \texport PATH=\"/usr/lib/llvm21/bin:$PATH\"; \texport BUILD_TLS=yes; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \t\texport LTO=1; \t\tmake -C /usr/src/redis/modules install-rust INSTALL_RUST_TOOLCHAIN=yes; \t\tmake -C /usr/src/redis -j \"$(nproc)\" deploy; \t\tmake -C /usr/src/redis/modules uninstall-rust INSTALL_RUST_TOOLCHAIN=yes; \telse \t\tmake -C /usr/src/redis -j \"$(nproc)\" deploy redis; \tfi; \trm -r /usr/src/redis; \t\trunDeps=\"$( \t\tscanelf --needed --nobanner --format '%n#p' --recursive /usr/local \t\t\t| tr ',' '\\n' \t\t\t| sort -u \t\t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t)\"; \tapk add --no-network --virtual .redis-rundeps $runDeps; \tif [ \"$BUILD_WITH_MODULES\" = \"yes\" ]; then \t\tapk del --no-network .module-build-deps; \tfi; \tapk del --no-network .build-deps; \trm -rf ~/.cache ~/.gitconfig; \t\tredis-cli --version; \tredis-server --version; # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.53453925Z",
-                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/releases/download/8.10.0/redis-full.tar.gz REDIS_DOWNLOAD_SHA=021973d690498682372505c8c0da934e010eb5ae7db9438dcf5a6d78a9e6a5b8 /bin/sh -c mkdir /data && chown redis:redis /data # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.556971494Z",
+                "created": "2026-10-06T01:35:14.333836928Z",
                 "created_by": "WORKDIR /data"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "COPY docker-entrypoint.sh /usr/local/bin/ # buildkit"
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "EXPOSE map[6379/tcp:{}]",
                 "empty_layer": true
               },
               {
                 "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-30T19:42:11.578231622Z",
+                "created": "2026-10-06T01:35:14.356650095Z",
                 "created_by": "CMD [\"redis-server\"]",
                 "empty_layer": true
               }
@@ -3236,202 +2472,7 @@
             "content_digest": "sha256:978f0e01593e65eed801f2402944efcd936d43b5027e4908a7897baf88ed6241",
             "env": [
               "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-              "REDIS_VERSION=8.10.0"
-            ],
-            "architecture": "amd64"
-          }
-        }
-      ]
-    },
-    {
-      "id": "ZG9ja2VyLXByb3h5LWh1YjphMTk1YTQ2ZQ",
-      "repository": "docker-proxy-hub",
-      "format": "docker",
-      "group": "",
-      "name": "library/postgres",
-      "version": "16-alpine",
-      "assets": [
-        {
-          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/postgres/manifests/16-alpine",
-          "path": "/v2/library/postgres/manifests/16-alpine",
-          "id": "ZG9ja2VyLXByb3h5LWh1YjozMzAyNGFkNg",
-          "repository": "docker-proxy-hub",
-          "format": "docker",
-          "checksum": {
-            "sha1": "8f9c0fd7dc03ec41c243d70ba85d011351d43f24",
-            "sha256": "57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777"
-          },
-          "contentType": "application/vnd.oci.image.index.v1+json",
-          "lastModified": "2026-08-13T11:36:26.925+00:00",
-          "lastDownloaded": null,
-          "uploader": "redacted-user",
-          "uploaderIp": "0.0.0.0",
-          "fileSize": 10301,
-          "blobCreated": "2026-08-13T11:36:26.927+00:00",
-          "blobStoreName": "redacted-blobstore",
-          "blobUpdated": "2026-08-13T11:36:26.925+00:00",
-          "blobRef": "redacted-blobref",
-          "lastVerified": null,
-          "registryUrl": "nexus.example.invalid:18093",
-          "docker": {
-            "totalSize": "110.64 MB",
-            "os": "linux",
-            "created": "2026-07-07T17:47:20.839800572Z",
-            "entrypoint": [
-              "docker-entrypoint.sh"
-            ],
-            "exposedPorts": [
-              "5432/tcp"
-            ],
-            "workingDir": "/",
-            "cmd": [
-              "postgres"
-            ],
-            "history": [
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "ADD alpine-minirootfs-3.24.1-x86_64.tar.gz / # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-06-16T00:01:29.967161902Z",
-                "created_by": "CMD [\"/bin/sh\"]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:09.702347223Z",
-                "created_by": "RUN /bin/sh -c set -eux; \taddgroup -g 70 -S postgres; \tadduser -u 70 -S -D -G postgres -H -h /var/lib/postgresql -s /bin/sh postgres; \tinstall --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "ENV GOSU_VERSION=1.19",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.800574495Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\tapk add --no-cache --virtual .gosu-deps \t\tca-certificates \t\tdpkg \t\tgnupg \t; \t\tdpkgArch=\"$(dpkg --print-architecture | awk -F- '{ print $NF }')\"; \twget -O /usr/local/bin/gosu \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch\"; \twget -O /usr/local/bin/gosu.asc \"https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc\"; \t\texport GNUPGHOME=\"$(mktemp -d)\"; \tgpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; \tgpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; \tgpgconf --kill all; \trm -rf \"$GNUPGHOME\" /usr/local/bin/gosu.asc; \t\tapk del --no-network .gosu-deps; \t\tchmod +x /usr/local/bin/gosu; \tgosu --version; \tgosu nobody true # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "RUN /bin/sh -c set -eux; ln -svf gosu /usr/local/bin/su-exec; su-exec nobody true # backwards compatibility (removed in PostgreSQL 17+) # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.877494064Z",
-                "created_by": "ENV LANG=en_US.utf8",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "RUN /bin/sh -c mkdir /docker-entrypoint-initdb.d # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_MAJOR=16",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_VERSION=16.14",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:45:11.971921951Z",
-                "created_by": "ENV DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.486302295Z",
-                "created_by": "RUN /bin/sh -c set -eux; \t\twget -O postgresql.tar.bz2 \"https://ftp.postgresql.org/pub/source/v$PG_VERSION/postgresql-$PG_VERSION.tar.bz2\"; \techo \"$PG_SHA256 *postgresql.tar.bz2\" | sha256sum -c -; \tmkdir -p /usr/src/postgresql; \ttar \t\t--extract \t\t--file postgresql.tar.bz2 \t\t--directory /usr/src/postgresql \t\t--strip-components 1 \t; \trm postgresql.tar.bz2; \t\tapk add --no-cache --virtual .build-deps \t\t$DOCKER_PG_LLVM_DEPS \t\tbison \t\tcoreutils \t\tdpkg-dev dpkg \t\tflex \t\tg++ \t\tgcc \t\tkrb5-dev \t\tlibc-dev \t\tlibedit-dev \t\tlibxml2-dev \t\tlibxslt-dev \t\tlinux-headers \t\tmake \t\topenldap-dev \t\topenssl-dev \t\tperl-dev \t\tperl-ipc-run \t\tperl-utils \t\tpython3-dev \t\ttcl-dev \t\tutil-linux-dev \t\tzlib-dev \t\ticu-dev \t\tlz4-dev \t\tzstd-dev \t; \t\tcd /usr/src/postgresql; \tawk '$1 == \"#define\" && $2 == \"DEFAULT_PGSOCKET_DIR\" && $3 == \"\\\"/tmp\\\"\" { $3 = \"\\\"/var/run/postgresql\\\"\"; print; next } { print }' src/include/pg_config_manual.h > src/include/pg_config_manual.h.new; \tgrep '/var/run/postgresql' src/include/pg_config_manual.h.new; \tmv src/include/pg_config_manual.h.new src/include/pg_config_manual.h; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t\texport LLVM_CONFIG=\"/usr/lib/llvm21/bin/llvm-config\"; \texport CLANG=clang-21; \t\t./configure \t\t--enable-option-checking=fatal \t\t--build=\"$gnuArch\" \t\t--enable-integer-datetimes \t\t--enable-thread-safety \t\t--enable-tap-tests \t\t--disable-rpath \t\t--with-uuid=e2fs \t\t--with-pgport=5432 \t\t--with-system-tzdata=/usr/share/zoneinfo \t\t--prefix=/usr/local \t\t--with-includes=/usr/local/include \t\t--with-libraries=/usr/local/lib \t\t--with-gssREDACTED \t\t--with-icu \t\t--with-ldap \t\t--with-libxml \t\t--with-libxslt \t\t--with-llvm \t\t--with-lz4 \t\t--with-openssl \t\t--with-perl \t\t--with-python \t\t--with-tcl \t\t--with-zstd \t; \tmake -j \"$(nproc)\" world-bin; \tmake install-world-bin; \tmake -C contrib install; \t\trunDeps=\"$( \t\tscanelf --needed --nobanner --format '%n#p' --recursive /usr/local \t\t\t| tr ',' '\\n' \t\t\t| sort -u \t\t\t| awk 'system(\"[ -e /usr/local/lib/\" $1 \" ]\") == 0 { next } { print \"so:\" $1 }' \t\t\t| grep -v -e perl -e python -e tcl \t)\"; \tapk add --no-cache --virtual .postgresql-rundeps \t\t$runDeps \t\tbash \t\ttzdata \t\tzstd \t\ticu-data-full \t\t$([ \"$(apk --print-arch)\" != 'ppc64le' ] && echo 'nss_wrapper') \t; \tapk del --no-network .build-deps; \tcd /; \trm -rf \t\t/usr/src/postgresql \t\t/usr/local/share/doc \t\t/usr/local/share/man \t; \t\tpostgres --version # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.575358604Z",
-                "created_by": "RUN /bin/sh -c set -eux; \tcp -v /usr/local/share/postgresql/postgresql.conf.sample /usr/local/share/postgresql/postgresql.conf.sample.orig; \tsed -ri \"s!^#?(listen_addresses)\\s*=\\s*\\S+.*!\\1 = '*'!\" /usr/local/share/postgresql/postgresql.conf.sample; \tgrep -F \"listen_addresses = '*'\" /usr/local/share/postgresql/postgresql.conf.sample # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 3777 /var/run/postgresql # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.634791683Z",
-                "created_by": "ENV PGDATA=/var/lib/postgresql/data",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "RUN /bin/sh -c install --verbose --directory --owner postgres --group postgres --mode 1777 \"$PGDATA\" # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.721655003Z",
-                "created_by": "VOLUME [/var/lib/postgresql/data]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.748462865Z",
-                "created_by": "COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "RUN /bin/sh -c ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit"
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "STOPSIGNAL SIGINT",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "EXPOSE map[5432/tcp:{}]",
-                "empty_layer": true
-              },
-              {
-                "comment": "buildkit.dockerfile.v0",
-                "created": "2026-07-07T17:47:20.839800572Z",
-                "created_by": "CMD [\"postgres\"]",
-                "empty_layer": true
-              }
-            ],
-            "content_digest": "sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777",
-            "env": [
-              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
-              "GOSU_VERSION=1.19",
-              "LANG=en_US.utf8",
-              "PG_MAJOR=16",
-              "PG_VERSION=16.14",
-              "PG_SHA256=f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471",
-              "DOCKER_PG_LLVM_DEPS=llvm21-dev \t\tclang21",
-              "PGDATA=/var/lib/postgresql/data"
+              "REDIS_VERSION=7.4.11"
             ],
             "architecture": "amd64"
           }
@@ -3644,6 +2685,1000 @@
               "org.opencontainers.image.version": "26.04",
               "org.opencontainers.image.description": "The Ubuntu container image maintained by Canonical\n\nUbuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.\nIt is the world's most popular operating system across public clouds and OpenStack clouds.\nIt is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.\nFast, secure and simple, Ubuntu powers millions of PCs worldwide.\n"
             },
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1Yjo4ZWU4ZGIwNQ",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "gitlab/gitlab-ce",
+      "version": "latest",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/gitlab/gitlab-ce/manifests/latest",
+          "path": "/v2/gitlab/gitlab-ce/manifests/latest",
+          "id": "ZG9ja2VyLXByb3h5LWh1YjpkNDk3ZWY0NA",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "6ae637e40ef0f8de222a11ac15c187d34a4e9f77",
+            "sha256": "6863d156a1a477bd6f69fc674b671d0163cd8b06bf63bb17cc4a4a803b78b27c"
+          },
+          "contentType": "application/vnd.oci.image.index.v1+json",
+          "lastModified": "2026-11-02T20:56:09.709+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 647,
+          "blobCreated": "2026-09-18T20:10:07.171+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-11-02T20:56:09.709+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "1.54 GB",
+            "os": "linux",
+            "created": "2026-10-28T06:08:03.098895427Z",
+            "exposedPorts": [
+              "22/tcp",
+              "443/tcp",
+              "80/tcp"
+            ],
+            "cmd": [
+              "/assets/init-container"
+            ],
+            "history": [
+              {
+                "created": "2026-10-25T14:17:45.134994061Z",
+                "created_by": "/bin/sh -c #(nop)  ARG RELEASE",
+                "empty_layer": true
+              },
+              {
+                "created": "2026-10-25T14:17:45.174235109Z",
+                "created_by": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
+                "empty_layer": true
+              },
+              {
+                "created": "2026-10-25T14:17:45.213100118Z",
+                "created_by": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=24.04",
+                "empty_layer": true
+              },
+              {
+                "created": "2026-10-25T14:17:47.432058459Z",
+                "created_by": "/bin/sh -c #(nop) ADD file:eed88e94d6aa7c9da62836e137f889e03988c1a6b237b0cedb6ca666dfaa98ea in / "
+              },
+              {
+                "created": "2026-10-25T14:17:47.841356155Z",
+                "created_by": "/bin/sh -c #(nop)  CMD [\"/bin/bash\"]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:02.608705279Z",
+                "created_by": "ARG BASE_IMAGE=docker.io/ubuntu:24.04",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:02.608705279Z",
+                "created_by": "LABEL org.opencontainers.image.authors=GitLab Distribution Team <distribution-be@gitlab.com> org.opencontainers.image.documentation=https://docs.gitlab.com/ee/install/docker/ org.opencontainers.image.source=https://gitlab.com/gitlab-org/omnibus-gitlab org.opencontainers.image.title=GitLab Omnibus Docker org.opencontainers.image.base.name=docker.io/ubuntu:24.04",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:02.608705279Z",
+                "created_by": "SHELL [/bin/sh -c]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:02.608705279Z",
+                "created_by": "ENV LANG=C.UTF-8",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:02.608705279Z",
+                "created_by": "COPY locale.gen /etc/locale.gen # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.163021494Z",
+                "created_by": "RUN |1 BASE_IMAGE=docker.io/ubuntu:24.04 /bin/sh -c apt-get update -q     && DEBIAN_FRONTEND=noninteractive apt-get install -yq --no-install-recommends       busybox       ca-certificates       locales       openssh-server       tzdata       tzdata-legacy       wget       perl       libperl5.38       libatomic1     && locale-gen     && cp -a /usr/lib/locale/locale-archive /tmp/locale-archive     && DEBIAN_FRONTEND=noninteractive apt-get purge -yq locales     && mv /tmp/locale-archive /usr/lib/locale/locale-archive     && rm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.163021494Z",
+                "created_by": "ENV EDITOR=/bin/vi",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.279684256Z",
+                "created_by": "RUN |1 BASE_IMAGE=docker.io/ubuntu:24.04 /bin/sh -c busybox --install     && {         echo '#!/bin/sh';         echo '/bin/vi \"$@\"';     } > /usr/local/bin/busybox-editor     && chmod +x /usr/local/bin/busybox-editor     && update-alternatives --install /usr/bin/editor editor /usr/local/bin/busybox-editor 1 # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.361969104Z",
+                "created_by": "RUN |1 BASE_IMAGE=docker.io/ubuntu:24.04 /bin/sh -c rm -rf /etc/update-motd.d /etc/motd /etc/motd.dynamic # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.44311406Z",
+                "created_by": "RUN |1 BASE_IMAGE=docker.io/ubuntu:24.04 /bin/sh -c ln -fs /dev/null /run/motd.dynamic # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.44311406Z",
+                "created_by": "ENV GITLAB_ALLOW_SHA1_RSA=false",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.44311406Z",
+                "created_by": "ARG TARGETARCH=amd64",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.473155095Z",
+                "created_by": "COPY RELEASE / # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:07:17.508490474Z",
+                "created_by": "COPY assets/ /assets/ # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:08:03.098895427Z",
+                "created_by": "RUN |2 BASE_IMAGE=docker.io/ubuntu:24.04 TARGETARCH=amd64 /bin/sh -c chmod -R og-w /assets RELEASE ;   /assets/setup # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:08:03.098895427Z",
+                "created_by": "ENV PATH=/opt/gitlab/embedded/bin:/opt/gitlab/bin:/assets:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:08:03.098895427Z",
+                "created_by": "ENV TERM=xterm",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:08:03.098895427Z",
+                "created_by": "EXPOSE [22/tcp 443/tcp 80/tcp]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:08:03.098895427Z",
+                "created_by": "VOLUME [/etc/gitlab /var/opt/gitlab /var/log/gitlab]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:08:03.098895427Z",
+                "created_by": "CMD [\"/assets/init-container\"]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-28T06:08:03.098895427Z",
+                "created_by": "HEALTHCHECK {Test:[CMD-SHELL /opt/gitlab/bin/gitlab-healthcheck --fail --max-time 10] Interval:1m0s Timeout:30s StartPeriod:0s StartInterval:0s Retries:5}",
+                "empty_layer": true
+              }
+            ],
+            "content_digest": "sha256:6863d156a1a477bd6f69fc674b671d0163cd8b06bf63bb17cc4a4a803b78b27c",
+            "env": [
+              "PATH=/opt/gitlab/embedded/bin:/opt/gitlab/bin:/assets:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "LANG=C.UTF-8",
+              "EDITOR=/bin/vi",
+              "GITLAB_ALLOW_SHA1_RSA=false",
+              "TERM=xterm"
+            ],
+            "labels": {
+              "org.opencontainers.image.title": "GitLab Omnibus Docker",
+              "org.opencontainers.image.source": "https://gitlab.com/gitlab-org/omnibus-gitlab",
+              "org.opencontainers.image.authors": "GitLab Distribution Team <distribution-be@gitlab.com>",
+              "org.opencontainers.image.version": "24.04",
+              "org.opencontainers.image.base.name": "docker.io/ubuntu:24.04",
+              "org.opencontainers.image.documentation": "https://docs.gitlab.com/ee/install/docker/"
+            },
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1YjoyZDIwNTRiZg",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "library/redis",
+      "version": "7",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/redis/manifests/7",
+          "path": "/v2/library/redis/manifests/7",
+          "id": "ZG9ja2VyLXByb3h5LWh1YjoxZTQwYTg2Mw",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "04a0245585f3e606d0bd34bf3728a88abfe31553",
+            "sha256": "2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90"
+          },
+          "contentType": "application/vnd.oci.image.index.v1+json",
+          "lastModified": "2026-11-05T16:10:23.443+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 6426,
+          "blobCreated": "2026-10-01T13:19:49.455+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-11-05T16:10:23.443+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "41.59 MB",
+            "os": "linux",
+            "created": "2026-11-05T07:32:04.100511224Z",
+            "entrypoint": [
+              "docker-entrypoint.sh"
+            ],
+            "exposedPorts": [
+              "6379/tcp"
+            ],
+            "workingDir": "/data",
+            "cmd": [
+              "redis-server"
+            ],
+            "history": [
+              {
+                "comment": "debuerreotype 0.17",
+                "created": "2026-11-04T21:23:39Z",
+                "created_by": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1793827419'"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:31:16.646209017Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tgroupadd -r -g 999 redis; \tuseradd -r -g redis -u 999 redis # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:31:18.394228524Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\ttzdata \t; \trm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:03.909214531Z",
+                "created_by": "ENV REDIS_VERSION=7.4.12",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:03.909214531Z",
+                "created_by": "ARG REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.12.tar.gz",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:03.909214531Z",
+                "created_by": "ARG REDIS_DOWNLOAD_SHA=324ab63d55c607639b419f547b213c62ae39ff50e09870e450a11c272567b84f",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:03.909214531Z",
+                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.12.tar.gz REDIS_DOWNLOAD_SHA=324ab63d55c607639b419f547b213c62ae39ff50e09870e450a11c272567b84f /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\twget \t\tdpkg-dev \t\tgcc \t\tlibc6-dev \t\tlibssl-dev \t\tmake \t; \t\trm -rf /var/lib/apt/lists/*; \t\twget -O redis.tar.gz \"$REDIS_DOWNLOAD_URL\"; \techo \"$REDIS_DOWNLOAD_SHA *redis.tar.gz\" | sha256sum -c -; \tmkdir -p /usr/src/redis; \ttar -xzf redis.tar.gz -C /usr/src/redis --strip-components=1; \trm redis.tar.gz; \t\tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *1 *,.*[)],$' /usr/src/redis/src/config.c; \tsed -ri 's!^( *createBoolConfig[(]\"protected-mode\",.*, *)1( *,.*[)],)$!\\10\\2!' /usr/src/redis/src/config.c; \tgrep -E '^ *createBoolConfig[(]\"protected-mode\",.*, *0 *,.*[)],$' /usr/src/redis/src/config.c; \t\tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \textraJemallocConfigureFlags=\"--build=$gnuArch\"; \tdpkgArch=\"$(dpkg --print-architecture)\"; \tcase \"${dpkgArch##*-}\" in \t\tamd64 | i386 | x32) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=12\" ;; \t\t*) extraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-page=16\" ;; \tesac; \textraJemallocConfigureFlags=\"$extraJemallocConfigureFlags --with-lg-hugepage=21\"; \tgrep -F 'cd jemalloc && ./configure ' /usr/src/redis/deps/Makefile; \tsed -ri 's!cd jemalloc && ./configure !&'\"$extraJemallocConfigureFlags\"' !' /usr/src/redis/deps/Makefile; \tgrep -F \"cd jemalloc && ./configure $extraJemallocConfigureFlags \" /usr/src/redis/deps/Makefile; \t\texport BUILD_TLS=yes; \tmake -C /usr/src/redis -j \"$(nproc)\" all; \tmake -C /usr/src/redis install; \t\trm -r /usr/src/redis; \t\tapt-mark auto '.*' > /dev/null; \t[ -z \"$savedAptMark\" ] || apt-mark manual $savedAptMark > /dev/null; \tfind /usr/local -type f -executable -exec ldd '{}' ';' \t\t| awk '/=>/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -r dpkg-query --search \t\t| cut -d: -f1 \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \t\tredis-cli --version; \tredis-server --version # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:04.003450337Z",
+                "created_by": "RUN |2 REDIS_DOWNLOAD_URL=https://github.com/redis/redis/archive/refs/tags/7.4.12.tar.gz REDIS_DOWNLOAD_SHA=324ab63d55c607639b419f547b213c62ae39ff50e09870e450a11c272567b84f /bin/sh -c mkdir /data && chown redis:redis /data # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:04.003450337Z",
+                "created_by": "VOLUME [/data]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:04.047661739Z",
+                "created_by": "WORKDIR /data"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:04.100511224Z",
+                "created_by": "COPY docker-entrypoint.sh /usr/local/bin/ # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:04.100511224Z",
+                "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:04.100511224Z",
+                "created_by": "EXPOSE map[6379/tcp:{}]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T07:32:04.100511224Z",
+                "created_by": "CMD [\"redis-server\"]",
+                "empty_layer": true
+              }
+            ],
+            "content_digest": "sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "REDIS_VERSION=7.4.12"
+            ],
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1YjoxYTczOGI1Ng",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "rancher/mirrored-pause",
+      "version": "3.10.2",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/rancher/mirrored-pause/manifests/3.10.2",
+          "path": "/v2/rancher/mirrored-pause/manifests/3.10.2",
+          "id": "ZG9ja2VyLXByb3h5LWh1Yjo5Yjg3MjY4NA",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "1534301ccba6dd21276821df25e8077f0e21460e",
+            "sha256": "f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4"
+          },
+          "contentType": "application/vnd.docker.distribution.manifest.list.v2+json",
+          "lastModified": "2026-10-01T13:37:49.401+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 2762,
+          "blobCreated": "2026-10-01T13:37:49.403+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-10-01T13:37:49.401+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "309.23 KB",
+            "os": "linux",
+            "created": "2026-02-26T23:48:09.162018703Z",
+            "entrypoint": [
+              "/pause"
+            ],
+            "workingDir": "/",
+            "history": [
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-02-26T23:48:09.162018703Z",
+                "created_by": "ARG ARCH=amd64",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-02-26T23:48:09.162018703Z",
+                "created_by": "ADD bin/pause-linux-amd64 /pause # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-02-26T23:48:09.162018703Z",
+                "created_by": "USER 65535:65535",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-02-26T23:48:09.162018703Z",
+                "created_by": "ENTRYPOINT [\"/pause\"]",
+                "empty_layer": true
+              }
+            ],
+            "content_digest": "sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1YjpiOGFiMDUxMA",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "rancher/local-path-provisioner",
+      "version": "v0.0.37",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/rancher/local-path-provisioner/manifests/v0.0.37",
+          "path": "/v2/rancher/local-path-provisioner/manifests/v0.0.37",
+          "id": "ZG9ja2VyLXByb3h5LWh1YjoxOGNkYTRhNQ",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "7605333f185d5162d649fd5f3fedaebeff9b2639",
+            "sha256": "e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
+          },
+          "contentType": "application/vnd.oci.image.index.v1+json",
+          "lastModified": "2026-10-01T13:37:54.695+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 4642,
+          "blobCreated": "2026-10-01T13:37:54.697+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-10-01T13:37:54.695+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "14.36 MB",
+            "os": "linux",
+            "created": "2026-08-05T03:06:03.450764208Z",
+            "workingDir": "/",
+            "cmd": [
+              "/usr/bin/local-path-provisioner"
+            ],
+            "history": [
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-05T03:06:03.353424813Z",
+                "created_by": "ARG TARGETARCH=amd64",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-05T03:06:03.353424813Z",
+                "created_by": "COPY /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-05T03:06:03.450764208Z",
+                "created_by": "COPY bin/local-path-provisioner-amd64 /usr/bin/local-path-provisioner # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-05T03:06:03.450764208Z",
+                "created_by": "CMD [\"/usr/bin/local-path-provisioner\"]",
+                "empty_layer": true
+              }
+            ],
+            "content_digest": "sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1Yjo3YzZjMWVk",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "rancher/mirrored-metrics-server",
+      "version": "v0.9.0",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/rancher/mirrored-metrics-server/manifests/v0.9.0",
+          "path": "/v2/rancher/mirrored-metrics-server/manifests/v0.9.0",
+          "id": "ZG9ja2VyLXByb3h5LWh1Yjo2N2U5NjE4Mg",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "2cbf09698b69a2d19385711480c8b7fc174e5eb9",
+            "sha256": "d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0"
+          },
+          "contentType": "application/vnd.docker.distribution.manifest.list.v2+json",
+          "lastModified": "2026-10-01T13:37:54.708+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 1728,
+          "blobCreated": "2026-10-01T13:37:54.710+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-10-01T13:37:54.708+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "22.17 MB",
+            "os": "linux",
+            "created": "2026-07-13T10:44:09.241108741Z",
+            "entrypoint": [
+              "/metrics-server"
+            ],
+            "workingDir": "/",
+            "history": [
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @trixie//base-files/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @trixie//netbase/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @trixie//tzdata/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @trixie//tzdata-legacy/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @trixie//media-types/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:rootfs"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:passwd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:home"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:group"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:tmp"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //static:nsswitch"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:os_release_debian13"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:cacerts_debian13_amd64"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-07-13T10:44:09.241108741Z",
+                "created_by": "COPY /go/src/sigs.k8s.io/metrics-server/metrics-server / # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-07-13T10:44:09.241108741Z",
+                "created_by": "USER 65534",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-07-13T10:44:09.241108741Z",
+                "created_by": "ENTRYPOINT [\"/metrics-server\"]",
+                "empty_layer": true
+              }
+            ],
+            "content_digest": "sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1Yjo0NDM1YjU2MQ",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "rancher/mirrored-library-busybox",
+      "version": "1.37.0",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/rancher/mirrored-library-busybox/manifests/1.37.0",
+          "path": "/v2/rancher/mirrored-library-busybox/manifests/1.37.0",
+          "id": "ZG9ja2VyLXByb3h5LWh1Yjo2MTZiZjEzZg",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "013ff469a694c465bb9990ff9801489313d66331",
+            "sha256": "101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5"
+          },
+          "contentType": "application/vnd.oci.image.index.v1+json",
+          "lastModified": "2026-10-01T13:43:13.916+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 5034,
+          "blobCreated": "2026-10-01T13:43:13.918+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-10-01T13:43:13.916+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "2.05 MB",
+            "os": "linux",
+            "created": "2024-09-26T21:31:42Z",
+            "cmd": [
+              "sh"
+            ],
+            "history": [
+              {
+                "created": "2024-09-26T21:31:42Z",
+                "created_by": "BusyBox 1.37.0 (glibc), Debian 12"
+              }
+            ],
+            "content_digest": "sha256:101b4afd76732482eff9b95cae5f94bcf295e521fbec4e01b69c5421f3f3f3e5",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1Yjo4MGE0YThkNQ",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "rancher/mirrored-coredns-coredns",
+      "version": "1.14.7",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/rancher/mirrored-coredns-coredns/manifests/1.14.7",
+          "path": "/v2/rancher/mirrored-coredns-coredns/manifests/1.14.7",
+          "id": "ZG9ja2VyLXByb3h5LWh1YjpiODRlNzAwOQ",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "e10813b9c18391e9b6c47eee2b6c677fbb8470bc",
+            "sha256": "7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286"
+          },
+          "contentType": "application/vnd.docker.distribution.manifest.list.v2+json",
+          "lastModified": "2026-10-02T10:42:25.138+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 2319,
+          "blobCreated": "2026-10-02T10:42:25.140+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-10-02T10:42:25.138+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "23.13 MB",
+            "os": "linux",
+            "created": "2026-08-19T01:39:46.389377146Z",
+            "entrypoint": [
+              "/coredns"
+            ],
+            "exposedPorts": [
+              "53/tcp",
+              "53/udp"
+            ],
+            "workingDir": "/",
+            "history": [
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @bookworm//base-files/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @bookworm//netbase/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @bookworm//tzdata/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build @bookworm//media-types/amd64:data_statusd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:rootfs"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:passwd"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:home"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:group"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:tmp"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //static:nsswitch"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:os_release_debian12"
+              },
+              {
+                "created": "1970-01-01T00:00:00Z",
+                "created_by": "bazel build //common:cacerts_debian12_amd64"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-19T01:39:46.389377146Z",
+                "created_by": "COPY /coredns /coredns # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-19T01:39:46.389377146Z",
+                "created_by": "USER 65532:65532",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-19T01:39:46.389377146Z",
+                "created_by": "WORKDIR /",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-19T01:39:46.389377146Z",
+                "created_by": "EXPOSE map[53/tcp:{} 53/udp:{}]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-08-19T01:39:46.389377146Z",
+                "created_by": "ENTRYPOINT [\"/coredns\"]",
+                "empty_layer": true
+              }
+            ],
+            "content_digest": "sha256:7efd3c635b03efd68c4e8398fc45f0d993d0e9ab016f72c1cefb0fd6d01aa286",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+            ],
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1YjpjZmMwNjViMg",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "library/node",
+      "version": "24-bookworm",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/node/manifests/24-bookworm",
+          "path": "/v2/library/node/manifests/24-bookworm",
+          "id": "ZG9ja2VyLXByb3h5LWh1YjphYzVkZmMwOA",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "20f6d3366df809a025d4d332e0459eb2a1c8b5de",
+            "sha256": "14078204b6bb268c107ceff6d3c43f45a888105e5c2b18b14c32b3409d93a1b0"
+          },
+          "contentType": "application/vnd.oci.image.index.v1+json",
+          "lastModified": "2026-10-19T17:26:40.383+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 3881,
+          "blobCreated": "2026-10-19T17:26:40.385+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-10-19T17:26:40.383+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "392.99 MB",
+            "os": "linux",
+            "created": "2026-10-14T18:30:00.324228451Z",
+            "entrypoint": [
+              "docker-entrypoint.sh"
+            ],
+            "cmd": [
+              "node"
+            ],
+            "history": [
+              {
+                "comment": "debuerreotype 0.17",
+                "created": "2026-10-05T00:00:00Z",
+                "created_by": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1791158400'"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T01:41:04.574111804Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\tcurl \t\tgnupg \t\tnetbase \t\tsq \t\twget \t; \trm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T02:34:42.255865873Z",
+                "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tgit \t\tmercurial \t\topenssh-client \t\tsubversion \t\t\t\tprocps \t; \trm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-06T03:16:00.675153914Z",
+                "created_by": "RUN /bin/sh -c set -ex; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tautoconf \t\tautomake \t\tbzip2 \t\tdefault-libmysqlclient-dev \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\timagemagick \t\tlibbz2-dev \t\tlibc6-dev \t\tlibcurl4-openssl-dev \t\tlibdb-dev \t\tlibevent-dev \t\tlibffi-dev \t\tlibgdbm-dev \t\tlibglib2.0-dev \t\tlibgmp-dev \t\tlibjpeg-dev \t\tlibkrb5-dev \t\tliblzma-dev \t\tlibmagickcore-dev \t\tlibmagickwand-dev \t\tlibmaxminddb-dev \t\tlibncurses5-dev \t\tlibncursesw5-dev \t\tlibpng-dev \t\tlibpq-dev \t\tlibreadline-dev \t\tlibsqlite3-dev \t\tlibssl-dev \t\tlibtool \t\tlibwebp-dev \t\tlibxml2-dev \t\tlibxslt-dev \t\tlibyaml-dev \t\tmake \t\tpatch \t\tunzip \t\txz-utils \t\tzlib1g-dev \t; \trm -rf /var/lib/apt/lists/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-14T18:29:47.100279073Z",
+                "created_by": "RUN /bin/sh -c groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-14T18:29:57.255578252Z",
+                "created_by": "ENV NODE_VERSION=24.22.0",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-14T18:29:57.255578252Z",
+                "created_by": "RUN /bin/sh -c ARCH= && dpkgArch=\"$(dpkg --print-architecture)\"   && case \"${dpkgArch##*-}\" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo \"unsupported architecture\"; exit 1 ;;   esac   && export GNUPGHOME=\"$(mktemp -d)\"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ;   done   && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz\"   && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc\"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf \"$GNUPGHOME\"   && grep \" node-v$NODE_VERSION-linux-$ARCH.tar.xz\\$\" SHASUMS256.txt | sha256sum -c -   && tar -xJf \"node-v$NODE_VERSION-linux-$ARCH.tar.xz\" -C /usr/local --strip-components=1 --no-same-owner   && rm \"node-v$NODE_VERSION-linux-$ARCH.tar.xz\" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-14T18:29:57.255578252Z",
+                "created_by": "ENV YARN_VERSION=1.22.22",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-14T18:30:00.271265741Z",
+                "created_by": "RUN /bin/sh -c set -ex   && export GNUPGHOME=\"$(mktemp -d)\"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ;   done   && curl -fsSLO --compressed \"https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz\"   && curl -fsSLO --compressed \"https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc\"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf \"$GNUPGHOME\"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-14T18:30:00.324228451Z",
+                "created_by": "COPY docker-entrypoint.sh /usr/local/bin/ # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-14T18:30:00.324228451Z",
+                "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-10-14T18:30:00.324228451Z",
+                "created_by": "CMD [\"node\"]",
+                "empty_layer": true
+              }
+            ],
+            "content_digest": "sha256:14078204b6bb268c107ceff6d3c43f45a888105e5c2b18b14c32b3409d93a1b0",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "NODE_VERSION=24.22.0",
+              "YARN_VERSION=1.22.22"
+            ],
+            "architecture": "amd64"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ZG9ja2VyLXByb3h5LWh1Yjo2ZGY3ZGY2Yw",
+      "repository": "docker-proxy-hub",
+      "format": "docker",
+      "group": "",
+      "name": "library/node",
+      "version": "lts-alpine",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/docker-proxy-hub/v2/library/node/manifests/lts-alpine",
+          "path": "/v2/library/node/manifests/lts-alpine",
+          "id": "ZG9ja2VyLXByb3h5LWh1YjphM2NiYjJiYg",
+          "repository": "docker-proxy-hub",
+          "format": "docker",
+          "checksum": {
+            "sha1": "2571c90710a9a018218474da4b8f2c7ab5fc7a6c",
+            "sha256": "8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216"
+          },
+          "contentType": "application/vnd.oci.image.index.v1+json",
+          "lastModified": "2026-11-08T21:04:06.024+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 2613,
+          "blobCreated": "2026-11-08T21:04:06.029+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-11-08T21:04:06.024+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": "nexus.example.invalid:18093",
+          "docker": {
+            "totalSize": "60.03 MB",
+            "os": "linux",
+            "created": "2026-11-05T19:25:05.117299553Z",
+            "entrypoint": [
+              "docker-entrypoint.sh"
+            ],
+            "workingDir": "/",
+            "cmd": [
+              "node"
+            ],
+            "history": [
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T18:00:28.583714131Z",
+                "created_by": "ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T18:00:28.583714131Z",
+                "created_by": "CMD [\"/bin/sh\"]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T19:25:05.074405225Z",
+                "created_by": "ENV NODE_VERSION=26.13.0",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T19:25:05.074405225Z",
+                "created_by": "RUN /bin/sh -c addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch=\"$(apk --print-arch)\"       && case \"${alpineArch##*-}\" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo \"unsupported architecture\"; exit 1 ;;       esac     && export GNUPGHOME=\"$(mktemp -d)\"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys \"$key\" && gpg --batch --fingerprint \"$key\"; } ;     done   && if [ \"$ARCH\" = \"x64\" ]; then     curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\"     && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc\"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf \"$GNUPGHOME\"     && grep \" node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\\$\" SHASUMS256.txt | sha256sum -c -     && tar -xJf \"node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\" -C /usr/local --strip-components=1 --no-same-owner     && rm \"node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo \"Building from source\"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz\"     && curl -fsSLO --compressed \"https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc\"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf \"$GNUPGHOME\"     && grep \" node-v$NODE_VERSION.tar.xz\\$\" SHASUMS256.txt | sha256sum -c -     && tar -xf \"node-v$NODE_VERSION.tar.xz\"     && cd \"node-v$NODE_VERSION\"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf \"node-v$NODE_VERSION\"     && rm \"node-v$NODE_VERSION.tar.xz\" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name \"$OPENSSL_ARCH\" -exec rm -rf {} \\;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T19:25:05.117299553Z",
+                "created_by": "COPY docker-entrypoint.sh /usr/local/bin/ # buildkit"
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T19:25:05.117299553Z",
+                "created_by": "ENTRYPOINT [\"docker-entrypoint.sh\"]",
+                "empty_layer": true
+              },
+              {
+                "comment": "buildkit.dockerfile.v0",
+                "created": "2026-11-05T19:25:05.117299553Z",
+                "created_by": "CMD [\"node\"]",
+                "empty_layer": true
+              }
+            ],
+            "content_digest": "sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216",
+            "env": [
+              "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+              "NODE_VERSION=26.13.0"
+            ],
             "architecture": "amd64"
           }
         }

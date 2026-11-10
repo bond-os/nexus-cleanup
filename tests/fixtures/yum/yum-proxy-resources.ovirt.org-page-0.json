@@ -545,12 +545,12 @@
       "repository": "yum-proxy-resources.ovirt.org",
       "format": "yum",
       "group": "noarch",
-      "name": "ovirt-engine-REDACTED-explorer",
+      "name": "ovirt-engine-api-explorer",
       "version": "0.0.5-1.el7",
       "assets": [
         {
-          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/ovirt-engine-REDACTED-explorer-0.0.5-1.el7.noarch.rpm",
-          "path": "/ovirt-4.3/rpm/el7/noarch/ovirt-engine-REDACTED-explorer-0.0.5-1.el7.noarch.rpm",
+          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/ovirt-engine-api-explorer-0.0.5-1.el7.noarch.rpm",
+          "path": "/ovirt-4.3/rpm/el7/noarch/ovirt-engine-api-explorer-0.0.5-1.el7.noarch.rpm",
           "id": "eXVtLXByb3h5LXJlc291cmNlcy5vdmlydC5vcmc6Nzk3NzE5Y2Q",
           "repository": "yum-proxy-resources.ovirt.org",
           "format": "yum",
@@ -761,12 +761,12 @@
       "repository": "yum-proxy-resources.ovirt.org",
       "format": "yum",
       "group": "noarch",
-      "name": "ovirt-engine-extensions-REDACTED-impl",
+      "name": "ovirt-engine-extensions-api-impl",
       "version": "4.3.10.4-1.el7",
       "assets": [
         {
-          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/ovirt-engine-extensions-REDACTED-impl-4.3.10.4-1.el7.noarch.rpm",
-          "path": "/ovirt-4.3/rpm/el7/noarch/ovirt-engine-extensions-REDACTED-impl-4.3.10.4-1.el7.noarch.rpm",
+          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/ovirt-engine-extensions-api-impl-4.3.10.4-1.el7.noarch.rpm",
+          "path": "/ovirt-4.3/rpm/el7/noarch/ovirt-engine-extensions-api-impl-4.3.10.4-1.el7.noarch.rpm",
           "id": "eXVtLXByb3h5LXJlc291cmNlcy5vdmlydC5vcmc6OTA4YzdhNmY",
           "repository": "yum-proxy-resources.ovirt.org",
           "format": "yum",
@@ -833,12 +833,12 @@
       "repository": "yum-proxy-resources.ovirt.org",
       "format": "yum",
       "group": "noarch",
-      "name": "ovirt-engine-restREDACTED",
+      "name": "ovirt-engine-restapi",
       "version": "4.3.10.4-1.el7",
       "assets": [
         {
-          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/ovirt-engine-restREDACTED-4.3.10.4-1.el7.noarch.rpm",
-          "path": "/ovirt-4.3/rpm/el7/noarch/ovirt-engine-restREDACTED-4.3.10.4-1.el7.noarch.rpm",
+          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/ovirt-engine-restapi-4.3.10.4-1.el7.noarch.rpm",
+          "path": "/ovirt-4.3/rpm/el7/noarch/ovirt-engine-restapi-4.3.10.4-1.el7.noarch.rpm",
           "id": "eXVtLXByb3h5LXJlc291cmNlcy5vdmlydC5vcmc6MmVjM2Y0Mjk",
           "repository": "yum-proxy-resources.ovirt.org",
           "format": "yum",
@@ -2381,12 +2381,12 @@
       "repository": "yum-proxy-resources.ovirt.org",
       "format": "yum",
       "group": "noarch",
-      "name": "vdsm-REDACTED",
+      "name": "vdsm-api",
       "version": "4.30.46-1.el7",
       "assets": [
         {
-          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/vdsm-REDACTED-4.30.46-1.el7.noarch.rpm",
-          "path": "/ovirt-4.3/rpm/el7/noarch/vdsm-REDACTED-4.30.46-1.el7.noarch.rpm",
+          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/vdsm-api-4.30.46-1.el7.noarch.rpm",
+          "path": "/ovirt-4.3/rpm/el7/noarch/vdsm-api-4.30.46-1.el7.noarch.rpm",
           "id": "eXVtLXByb3h5LXJlc291cmNlcy5vdmlydC5vcmc6NzIyZTIyMmE",
           "repository": "yum-proxy-resources.ovirt.org",
           "format": "yum",
@@ -2873,6 +2873,42 @@
           "blobCreated": "2026-09-07T09:14:03.466+00:00",
           "blobStoreName": "redacted-blobstore",
           "blobUpdated": "2026-09-07T09:14:03.466+00:00",
+          "blobRef": "redacted-blobref",
+          "lastVerified": null,
+          "registryUrl": null,
+          "yum": {}
+        }
+      ]
+    },
+    {
+      "id": "eXVtLXByb3h5LXJlc291cmNlcy5vdmlydC5vcmc6N2JlY2NmYWM",
+      "repository": "yum-proxy-resources.ovirt.org",
+      "format": "yum",
+      "group": "noarch",
+      "name": "vdsm-hook-nestedvt",
+      "version": "4.30.46-1.el7",
+      "assets": [
+        {
+          "downloadUrl": "https://nexus.example.invalid/repository/yum-proxy-resources.ovirt.org/ovirt-4.3/rpm/el7/noarch/vdsm-hook-nestedvt-4.30.46-1.el7.noarch.rpm",
+          "path": "/ovirt-4.3/rpm/el7/noarch/vdsm-hook-nestedvt-4.30.46-1.el7.noarch.rpm",
+          "id": "eXVtLXByb3h5LXJlc291cmNlcy5vdmlydC5vcmc6NTM5MGU0YzA",
+          "repository": "yum-proxy-resources.ovirt.org",
+          "format": "yum",
+          "checksum": {
+            "md5": "0b65dc68926ea46f6d1e08476a27b21a",
+            "sha1": "845ac91b6a3c7b861d6d4c912ddb920f9c63b6c1",
+            "sha256": "1ee24e231287443c59ace5c1378021a9796412d261d516ea579f76d2136da4ba",
+            "sha512": "e16d9fd830d035edf721a81f9bbe5346684e8a0e38c3dd1c0e36cf608e2fabe6840aaa6e1362228e38abdcd7f5afb06e1cc6829683180ea79352cc197b8a0b22"
+          },
+          "contentType": "application/x-rpm",
+          "lastModified": "2026-09-10T10:34:56.698+00:00",
+          "lastDownloaded": null,
+          "uploader": "redacted-user",
+          "uploaderIp": "0.0.0.0",
+          "fileSize": 4156,
+          "blobCreated": "2026-09-10T10:34:56.699+00:00",
+          "blobStoreName": "redacted-blobstore",
+          "blobUpdated": "2026-09-10T10:34:56.698+00:00",
           "blobRef": "redacted-blobref",
           "lastVerified": null,
           "registryUrl": null,

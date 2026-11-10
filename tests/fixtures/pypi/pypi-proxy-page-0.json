@@ -2677,12 +2677,12 @@
       "repository": "pypi-proxy",
       "format": "pypi",
       "group": "",
-      "name": "pyproject-REDACTED",
+      "name": "pyproject-api",
       "version": "1.10.0",
       "assets": [
         {
-          "downloadUrl": "https://nexus.example.invalid/repository/pypi-proxy/packages/pyproject-REDACTED/1.10.0/pyproject_REDACTED-1.10.0-py3-none-any.whl",
-          "path": "/packages/pyproject-REDACTED/1.10.0/pyproject_REDACTED-1.10.0-py3-none-any.whl",
+          "downloadUrl": "https://nexus.example.invalid/repository/pypi-proxy/packages/pyproject-api/1.10.0/pyproject_api-1.10.0-py3-none-any.whl",
+          "path": "/packages/pyproject-api/1.10.0/pyproject_api-1.10.0-py3-none-any.whl",
           "id": "cHlwaS1wcm94eTphOTVjNjY1Yg",
           "repository": "pypi-proxy",
           "format": "pypi",
@@ -2704,7 +2704,7 @@
           "lastVerified": null,
           "registryUrl": null,
           "pypi": {
-            "name": "pyproject-REDACTED",
+            "name": "pyproject-api",
             "version": "1.10.0"
           }
         }

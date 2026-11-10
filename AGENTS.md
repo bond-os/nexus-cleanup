@@ -415,11 +415,21 @@ is worth preserving:
   The tool never reads them and they change on their own, so recording them verbatim would
   bury every real change in churn. `lastModified`, `blobCreated` and `blobUpdated` are left
   alone — they are stable per artifact.
+- **Credentials** become `REDACTED`, by two different rules. The password is replaced
+  wherever it occurs, even inside a longer string: a partial leak is still a leak. The username
+  is replaced only as a whole value: Nexus echoes an account name as a field value, and a short
+  one is ordinary text — substituting `api` everywhere once turned `pyproject-api` into
+  `pyproject-REDACTED` and `api.nuget.org` into `REDACTED.nuget.org`. Do not "harden" the
+  username back to substring replacement; `tests/test-fixtures-clean.nu` fails if `REDACTED`
+  ever appears inside other text.
 
 If a re-record produces a large diff, read it before committing: a changed response *shape* is
-a signal to revisit the variant adapters, not something to accept silently. After any
-re-record, `nu tests/run-tests.nu` must still pass — `tests/test-fixtures-clean.nu` is the
-guard that nothing from the instance leaked in.
+a signal to revisit the variant adapters, not something to accept silently. Re-recording only
+some files is fine — they already carry different recording dates. Leave a file at its old
+recording when the instance has merely evicted the components a test is built on (the apt
+`hello` versions, say) rather than let the corpus shrink; re-prime the proxy first if that file
+must move. After any re-record, `nu tests/run-tests.nu` must still pass —
+`tests/test-fixtures-clean.nu` is the guard that nothing from the instance leaked in.
 
 Use `--max-pages 1` unless you specifically need paging fixtures: docker components carry the
 image's full build history and pages get large fast.

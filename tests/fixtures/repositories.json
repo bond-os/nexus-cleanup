@@ -48,7 +48,7 @@
     "size": 0,
     "attributes": {
       "proxy": {
-        "remoteUrl": "https://REDACTED.nuget.org/v3/index.json"
+        "remoteUrl": "https://api.nuget.org/v3/index.json"
       }
     }
   },

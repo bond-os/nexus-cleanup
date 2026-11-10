@@ -5,12 +5,12 @@
       "repository": "nuget.org-proxy",
       "format": "nuget",
       "group": "",
-      "name": "microsoft.aspnetcore.openREDACTED",
+      "name": "microsoft.aspnetcore.openapi",
       "version": "10.0.8",
       "assets": [
         {
-          "downloadUrl": "https://nexus.example.invalid/repository/nuget.org-proxy/microsoft.aspnetcore.openREDACTED/10.0.8",
-          "path": "/microsoft.aspnetcore.openREDACTED/10.0.8",
+          "downloadUrl": "https://nexus.example.invalid/repository/nuget.org-proxy/microsoft.aspnetcore.openapi/10.0.8",
+          "path": "/microsoft.aspnetcore.openapi/10.0.8",
           "id": "bnVnZXQub3JnLXByb3h5OmRhYTY2ZDJl",
           "repository": "nuget.org-proxy",
           "format": "nuget",
@@ -42,12 +42,12 @@
       "repository": "nuget.org-proxy",
       "format": "nuget",
       "group": "",
-      "name": "microsoft.openREDACTED",
+      "name": "microsoft.openapi",
       "version": "2.0.0",
       "assets": [
         {
-          "downloadUrl": "https://nexus.example.invalid/repository/nuget.org-proxy/microsoft.openREDACTED/2.0.0",
-          "path": "/microsoft.openREDACTED/2.0.0",
+          "downloadUrl": "https://nexus.example.invalid/repository/nuget.org-proxy/microsoft.openapi/2.0.0",
+          "path": "/microsoft.openapi/2.0.0",
           "id": "bnVnZXQub3JnLXByb3h5Ojc4ZGRlNmU4",
           "repository": "nuget.org-proxy",
           "format": "nuget",
@@ -142,7 +142,7 @@
           "lastVerified": null,
           "registryUrl": null,
           "nuget": {
-            "is_latest_version": true,
+            "is_latest_version": false,
             "is_prerelease": false
           }
         }
@@ -179,7 +179,7 @@
           "lastVerified": null,
           "registryUrl": null,
           "nuget": {
-            "is_latest_version": true,
+            "is_latest_version": false,
             "is_prerelease": false
           }
         }
@@ -216,7 +216,7 @@
           "lastVerified": null,
           "registryUrl": null,
           "nuget": {
-            "is_latest_version": true,
+            "is_latest_version": false,
             "is_prerelease": false
           }
         }
@@ -1252,7 +1252,7 @@
           "lastVerified": null,
           "registryUrl": null,
           "nuget": {
-            "is_latest_version": true,
+            "is_latest_version": false,
             "is_prerelease": false
           }
         }
