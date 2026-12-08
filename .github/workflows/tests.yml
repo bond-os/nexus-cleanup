@@ -26,7 +26,7 @@ jobs:
       # change what is tested. Nushell breaks compatibility between minor releases;
       # every Nushell pin moves together in one Renovate pull request, and this
       # suite running in the new image is its check.
-      image: ghcr.io/nushell/nushell:0.117.0-alpine@sha256:929bdcc1224ecce89b07a0b27c0713c14e6c857fcf6bd71f6b549a38a42c7156
+      image: ghcr.io/nushell/nushell:0.117.0-alpine@sha256:a53cac6a170ec59e22295dde07775304db4515478f0b957d5b790a900d2a793c
       # The image runs as `nushell` (uid 1000), but the runner hands the job a
       # workspace owned by its own uid, so checkout fails without root.
       options: --user root

@@ -1,7 +1,7 @@
 # Pinned by tag and digest, so a re-pushed tag cannot change what is built. Every
 # Nushell pin moves together in one Renovate pull request; see "Dependency
 # updates" in AGENTS.md.
-FROM ghcr.io/nushell/nushell:0.117.0-alpine@sha256:929bdcc1224ecce89b07a0b27c0713c14e6c857fcf6bd71f6b549a38a42c7156
+FROM ghcr.io/nushell/nushell:0.117.0-alpine@sha256:a53cac6a170ec59e22295dde07775304db4515478f0b957d5b790a900d2a793c
 
 # Set by the build from nexus-cleanup/version.nu; the release job checks that it
 # equals the release being published.
