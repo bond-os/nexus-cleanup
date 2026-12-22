@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.3](https://github.com/bond-os/nexus-cleanup/compare/v0.4.2...v0.4.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/nushell/nushell:0.117.0-alpine docker digest to 7a16748 ([1b19a4c](https://github.com/bond-os/nexus-cleanup/commit/1b19a4c5d71b7f5da3b3e55271ca8bdde43fac04))
+
 ## [0.4.2](https://github.com/bond-os/nexus-cleanup/compare/v0.4.1...v0.4.2) (2026-12-16)
 
 
