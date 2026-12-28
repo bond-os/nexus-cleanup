@@ -1,5 +1,5 @@
 use ./harness.nu *
-use ../tools/record-fixtures.nu [PLACEHOLDER_HOST]
+use ../tools/record-fixtures.nu [PLACEHOLDER_HOST ALLOWED_REPOSITORIES]
 
 # Guards the committed fixtures: a careless re-record must not leak the
 # reference instance into the repository.
@@ -31,12 +31,37 @@ def values-of [field: string]: nothing -> list<string> {
     all-text | parse --regex $re | get v | uniq | sort
 }
 
+# The repository of the synthetic layout, which exists on no instance.
+const SYNTHETIC_REPOSITORIES = ["raw-dates"]
+
+# Every repository a fixture names: in a listing, as a component's repository, in a URL.
+def repository-names []: nothing -> list<string> {
+    let listed = (fixture-files | each {|f|
+        let doc = (open $f)
+        if ($doc | describe --detailed | get type) == "record" {
+            $doc.items? | default [] | each {|c| $c.repository? | default "" }
+        } else {
+            $doc | each {|r| $r.name? | default "" }
+        }
+    } | flatten)
+    let linked = (all-text | parse --regex ($PLACEHOLDER_HOST + '/repository/(?P<v>[^/"]+)') | get v)
+    $listed | append $linked | where {|n| $n | is-not-empty } | uniq | sort
+}
+
 run-suite "fixtures are clean" [
     { name: "there are fixtures to check, so this suite cannot pass vacuously", run: {||
         assert greater (fixture-files | length) 1
     } }
     { name: "redaction demonstrably ran", run: {||
         assert ((all-text) | str contains $PLACEHOLDER_HOST)
+    } }
+    { name: "fixtures name only the repositories allowed to be recorded", run: {||
+        let extra = (repository-names | where {|n| $n not-in ($ALLOWED_REPOSITORIES | append $SYNTHETIC_REPOSITORIES) })
+        assert equal $extra [] $"not in ALLOWED_REPOSITORIES: ($extra | str join ', ')"
+    } }
+    { name: "every allowed repository is recorded, so the list holds nothing unused", run: {||
+        let recorded = (repository-names)
+        assert equal ($ALLOWED_REPOSITORIES | where {|n| $n not-in $recorded }) []
     } }
     { name: "no uploader identity survives", run: {||
         assert equal (values-of "uploader") ["redacted-user"]

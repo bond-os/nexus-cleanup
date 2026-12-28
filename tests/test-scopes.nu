@@ -23,7 +23,7 @@ run-suite "scopes" [
         assert not equal (scope of $el8) (scope of $el9)
     } }
     { name: "recorded yum components scope by their directory", run: {||
-        let c = (fixture "yum/yum-proxy-resources.ovirt.org-page-0.json" | first)
+        let c = (fixture "yum/fedora-current-proxy-page-0.json" | first)
         assert equal (scope of $c) ($c.assets.0.path | path dirname)
         assert not equal (scope of $c) $IMPLICIT_SCOPE
     } }

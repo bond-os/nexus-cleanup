@@ -3,13 +3,31 @@
 #
 # Development-time only: the shipped module never reads this file and the CI
 # image does not need it. Re-run it against an upgraded Nexus and read the diff
-# when a response shape changes.
+# when a response shape changes. Keep the old recording of a file when the instance
+# has merely evicted the components a test is built on.
 #
 #   NEXUS_URL / NEXUS_USERNAME / NEXUS_PASSWORD must be set: through varlock, from
 #   .env.schema and a gitignored .env.local or keychain(), or exported.
 #   varlock run -- nu tools/record-fixtures.nu [repo ...] [--out tests/fixtures] [--max-pages N]
 
 export const PLACEHOLDER_HOST = "nexus.example.invalid"
+
+# The only repositories whose names or contents may be written to a fixture: one
+# proxy per format. Everything else the instance holds is nobody's business here, its
+# repository list included. Keep it minimal: add a repository only when a test needs a
+# response shape none of these has.
+export const ALLOWED_REPOSITORIES = [
+    "apt-proxy-deb.debian.org"
+    "conan-proxy-conan.io"
+    "docker-proxy-hub"
+    "fedora-current-proxy"
+    "helm-jenkins"
+    "npm-proxy-npm"
+    "nuget.org-proxy"
+    "proxy-hg"
+    "pypi-proxy"
+    "raw-proxy-repo.almalinux.org"
+]
 
 # Fields replaced wholesale, whatever their value or depth.
 export const IDENTITY_FIELDS = {
@@ -104,11 +122,23 @@ def require-ok [response: record, what: string] {
     }
 }
 
+# The part of the instance's repository listing that may be recorded.
+export def allowed-listing [repositories: list<record>]: nothing -> list<record> {
+    $repositories | where name in $ALLOWED_REPOSITORIES
+}
+
 def main [
-    ...repositories: string            # repositories to record; default: every proxy
+    ...repositories: string            # repositories to record; default: all of ALLOWED_REPOSITORIES
     --out: string = "tests/fixtures"   # directory to write fixtures into
     --max-pages: int = 0               # 0 = every page
 ] {
+    # Before any request: a refused name must leave nothing behind.
+    let refused = ($repositories | where {|n| $n not-in $ALLOWED_REPOSITORIES })
+    if ($refused | is-not-empty) {
+        print --stderr $"record-fixtures: not in ALLOWED_REPOSITORIES: ($refused | str join ', ')"
+        exit 2
+    }
+
     let base = ($env.NEXUS_URL? | default "" | str trim --right --char "/")
     if ($base | is-empty) {
         print --stderr "record-fixtures: NEXUS_URL is not set"
@@ -126,14 +156,14 @@ def main [
     let repos = (fetch $"($base)/service/rest/v1/repositories" $user $password)
     require-ok $repos "GET /service/rest/v1/repositories"
 
-    let all = $repos.body
+    let all = (allowed-listing $repos.body)
     (redact $all --hosts $hosts --secrets $secrets --identities $identities
         | to json --indent 2
         | save --force $"($out)/repositories.json")
     print --stderr $"  wrote ($out)/repositories.json — ($all | length) repositories"
 
     let selected = if ($repositories | is-empty) {
-        $all | where type == "proxy"
+        $all
     } else {
         $all | where name in $repositories
     }
