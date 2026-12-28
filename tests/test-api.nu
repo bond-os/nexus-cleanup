@@ -27,6 +27,16 @@ def refusal [repos: list<record>, names: list<string>, --allow-hosted]: nothing 
     try { api select-repositories $repos $names --allow-hosted=$allow_hosted; null } catch {|e| $e }
 }
 
+# Nothing listens on port 1, so the client's own fetch — no `--fetch` here — meets a
+# refused connection without leaving the machine. Whether `http --allow-errors`
+# raises on one or returns a response without a status has changed between Nushell
+# releases, and no injected closure can show that.
+const DEAD_URL = "http://127.0.0.1:1"
+
+def dead-client [username: string = ""]: nothing -> record {
+    api client $DEAD_URL --username $username --password "p" --max-attempts 2 --backoff 0ms --timeout 5sec
+}
+
 # A fetch closure that records every URL it is asked for into a file.
 def recording [log: string]: nothing -> closure {
     {|req|
@@ -262,6 +272,35 @@ run-suite "api client" [
             let r = (api delete-component (client-with $fetch) "id-1")
             assert equal $r.deleted false
             assert equal $r.error "HTTP 403"
+        }
+    } }
+
+    # --- transport failures through the real fetch ---
+    { name: "an unreachable instance is a failure after every attempt, with and without credentials", run: {||
+        for username in ["" "u"] {
+            let err = (try { api repositories (dead-client $username); null } catch {|e| $e })
+            assert not equal $err null
+            assert ($err.msg | str starts-with "listing repositories failed after 2 attempt(s): ") $err.msg
+        }
+    } }
+    { name: "a connection lost mid-enumeration raises instead of returning a partial set", run: {||
+        let real = (dead-client).fetch
+        let fetch = {|req|
+            if ($req.url | str contains "continuationToken") {
+                do $real ($req | update url $DEAD_URL)
+            } else {
+                {status: 200, body: {items: [{id: "a"}], continuationToken: "t1"}}
+            }
+        }
+        let err = (try { api components (client-with $fetch) "repo"; null } catch {|e| $e })
+        assert not equal $err null
+        assert ($err.msg | str contains "failed after 4 attempt(s)") $err.msg
+    } }
+    { name: "a deletion that never reached Nexus is not reported as deleted", run: {||
+        for username in ["" "u"] {
+            let r = (api delete-component (dead-client $username) "id-1")
+            assert equal $r.deleted false
+            assert ($r.error | str contains "failed after 2 attempt(s)") $r.error
         }
     } }
 

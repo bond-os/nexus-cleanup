@@ -31,6 +31,12 @@ def http-fetch []: nothing -> closure {
                 http get --full --allow-errors --max-time $req.timeout --user $req.username --password $req.password $req.url
             }
         }
+        # Since Nushell 0.118 `--allow-errors` covers transport failures too: a timeout or
+        # a refused connection returns a response without a status instead of raising.
+        # Passed on, it would read as a success — a deletion that never happened.
+        if $response.status? == null {
+            error make {msg: ($response.error? | default "transport failure")}
+        }
         {status: $response.status, body: ($response.body? | default {})}
     }
 }
