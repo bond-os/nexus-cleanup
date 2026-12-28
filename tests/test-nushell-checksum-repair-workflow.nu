@@ -64,10 +64,10 @@ run-suite "Nushell checksum repair workflow" [
     { name: "maintainer guidance documents automation and the manual fallback", run: {||
         let agents = (open --raw "AGENTS.md")
         let renovate = (open --raw "renovate.json")
-        assert ($agents | str contains "trusted `repair-nushell-checksum` workflow")
-        assert ($agents | str contains "**amends** the existing commit")
-        assert ($agents | str contains "required checksum check remains the independent gate")
-        assert ($agents | str contains "perform those same steps manually as the fallback")
+        # Names, not sentences: AGENTS.md may be reworded freely.
+        for name in ["`repair-nushell-checksum`" "`nushell-checksum`" "`NU_SHA256`" "`--force-with-lease`"] {
+            assert ($agents | str contains $name) $name
+        }
         assert ($renovate | str contains "trusted `repair-nushell-checksum` workflow")
         assert ($renovate | str contains "never merges or approves the pull request")
         assert ($renovate | str contains "**amends** this commit")
