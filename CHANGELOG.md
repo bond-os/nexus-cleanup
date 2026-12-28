@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.4](https://github.com/bond-os/nexus-cleanup/compare/v0.4.3...v0.4.4) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/nushell/nushell docker tag to v0.118.0 ([2471c8e](https://github.com/bond-os/nexus-cleanup/commit/2471c8edf6e2e9758e764278465c63902a179e8e))
+* treat a response without a status as a transport failure ([a649da6](https://github.com/bond-os/nexus-cleanup/commit/a649da6e0175d9f96e4361cbcae26e24e875f3fa))
+
 ## [0.4.3](https://github.com/bond-os/nexus-cleanup/compare/v0.4.2...v0.4.3) (2026-12-22)
 
 
