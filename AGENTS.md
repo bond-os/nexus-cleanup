@@ -11,7 +11,7 @@ reasons and their history belong in `openspec/`. The rules are deliberate; do no
 
 - **Nushell only**, no external binaries, for the tool, `tests/` and `tools/`. No Python, so the
   global `uv` rule does not apply.
-- Version floor **0.117.0**. Pinned CI image: `ghcr.io/nushell/nushell:0.117.0-alpine`.
+- Version floor **0.118.0**. Pinned CI image: `ghcr.io/nushell/nushell:0.118.0-alpine`.
 - Raising the floor means passing the suite in the new image.
 - Release, commit checks, image build and dependency updates use established third-party tools,
   configured rather than written. Nothing from there enters the image or the tool.
