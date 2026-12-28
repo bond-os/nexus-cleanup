@@ -93,6 +93,16 @@ run-suite "policy: path-derived" [
         assert equal ($plan | get decision | uniq) ["skip"]
         assert equal ($plan | get reason | uniq) ["group-unorderable"]
     } }
+    { name: "a 99991231 directory is never deleted", run: {||
+        # The last date there is. Nushell 0.118 stopped reading it, which skips the
+        # group; before that it ranked newest. Either way it must stay.
+        let comps = [
+            (raw "/some_dir/20250101/a") (raw "/some_dir/20250102/a")
+            (raw "/some_dir/99991231/a")
+        ]
+        let plan = (policy plan $comps --from-path $PATTERN --version-scheme date --keep 1)
+        assert ((($plan | where version == "99991231" | first).decision) in ["keep" "skip"])
+    } }
     { name: "distinct version strings that compare equal are still ambiguous", run: {||
         let pattern = '^/(?P<name>some_dir)/(?P<version>[^/]+)/'
         let comps = [(raw "/some_dir/1.0/a") (raw "/some_dir/1.0.0/a") (raw "/some_dir/2.0/a")]

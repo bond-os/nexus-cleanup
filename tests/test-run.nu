@@ -416,6 +416,14 @@ run-suite "run: disabled" [
         assert equal $r.out.report.summary.counts.components_total 0
         assert ($r.stderr | str contains "disabled.yaml is disabled; nothing was done")
     } }
+    { name: "run times are RFC 3339 with an offset in any time zone", run: {||
+        for tz in ["UTC" "America/Sao_Paulo"] {
+            let summary = (with-env {TZ: $tz} { run-file "disabled.yaml" }).out.report.summary
+            for time in [$summary.started_at $summary.finished_at] {
+                assert ($time =~ '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?[+-]\d{2}:\d{2}$') $time
+            }
+        }
+    } }
     { name: "--execute does not override a disabled file, and the mode says it was asked for", run: {||
         let r = (run-file "disabled.yaml" {execute: true})
         assert equal $r.out.exit_code 0
