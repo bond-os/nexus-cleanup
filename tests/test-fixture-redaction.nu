@@ -43,6 +43,22 @@ def redacted []: nothing -> record {
 def as-text []: nothing -> string { redacted | to json }
 
 run-suite "fixture redaction" [
+    { name: "the recorded listing drops every repository not on the allowlist", run: {||
+        let listing = [{name: "yum-internal-secret", type: "proxy"} {name: "npm-proxy-npm", type: "proxy"} {name: "npm-proxy-npm-2", type: "proxy"}]
+        assert equal (allowed-listing $listing | get name) ["npm-proxy-npm"]
+    } }
+    { name: "the recorder refuses a repository not on the allowlist before any request", run: {||
+        let recorder = ($env.FILE_PWD | path dirname | path join "tools" "record-fixtures.nu")
+        let out = (mktemp --directory -t "fixtures-XXXXXX")
+        let result = (with-env {NEXUS_URL: "http://127.0.0.1:1"} {
+            ^$nu.current-exe $recorder --out $out npm-proxy-npm yum-internal-secret | complete
+        })
+        let written = (ls $out | length)
+        rm -r $out
+        assert equal $result.exit_code 2
+        assert ($result.stderr | str contains "not in ALLOWED_REPOSITORIES: yum-internal-secret") $result.stderr
+        assert equal $written 0
+    } }
     { name: "the instance hostname does not survive redaction", run: {||
         assert not ((as-text) | str contains $HOST)
     } }

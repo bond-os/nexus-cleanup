@@ -70,9 +70,9 @@ run-suite "variants" [
         assert equal $variants ["amd64" "arm64"]
     } }
     { name: "yum architecture is read from the component group", run: {||
-        let items = (fixture "yum/yum-proxy-resources.ovirt.org-page-0.json")
-        let c = ($items | first)
-        assert equal (variant of $c) ["noarch"]
+        let items = (fixture "yum/fedora-current-proxy-page-0.json")
+        for c in $items { assert equal (variant of $c) [$c.group] }
+        assert equal ($items | get group | uniq | sort) ["noarch" "x86_64"]
     } }
 
     # --- filename fallback when the attribute source is absent ---
@@ -84,10 +84,8 @@ run-suite "variants" [
         assert equal (variant of $stripped) $expected
     } }
     { name: "an rpm filename yields the architecture when the group is gone", run: {||
-        let items = (fixture "yum/yum-proxy-resources.ovirt.org-page-0.json")
-        let c = ($items | first)
-        let stripped = ($c | update group "")
-        assert equal (variant of $stripped) ["noarch"]
+        let items = (fixture "yum/fedora-current-proxy-page-0.json")
+        for c in $items { assert equal (variant of ($c | update group "")) [$c.group] }
     } }
     { name: "a synthetic x86_64 rpm path parses", run: {||
         let c = {

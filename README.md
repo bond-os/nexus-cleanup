@@ -816,7 +816,7 @@ dry-run step in Forgejo.
 
 ```bash
 nu tests/run-tests.nu                        # hermetic; never contacts a Nexus
-nu tools/record-fixtures.nu --max-pages 1 …  # re-record fixtures from a live instance
+nu tools/record-fixtures.nu --max-pages 1    # re-record fixtures from a live instance
 ```
 
 See `AGENTS.md` for conventions and for the standing decisions behind the design.

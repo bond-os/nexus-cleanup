@@ -10,14 +10,14 @@ const REPOS = [
     [name, format, fixture];
     ["apt-proxy-deb.debian.org", "apt", "apt/apt-proxy-deb.debian.org-page-0.json"]
     ["docker-proxy-hub", "docker", "docker/docker-proxy-hub-page-0.json"]
-    ["yum-proxy-resources.ovirt.org", "yum", "yum/yum-proxy-resources.ovirt.org-page-0.json"]
+    ["fedora-current-proxy", "yum", "yum/fedora-current-proxy-page-0.json"]
     ["npm-proxy-npm", "npm", "npm/npm-proxy-npm-page-0.json"]
     ["raw-dates", "raw", "raw/path-derived-layout.json"]
 ]
 
-# A recorded raw hosted repository. Listed beside the proxies, but processed only
-# when named under the hosted opt-in.
-const HOSTED = {name: "packer-bases", format: "raw", fixture: "raw/packer-bases-page-0.json"}
+# The recorded raw proxy served as a hosted repository, whose components have the same
+# shape. Listed beside the proxies, but processed only when named under the hosted opt-in.
+const HOSTED = {name: "raw-hosted", format: "raw", fixture: "raw/raw-proxy-repo.almalinux.org-page-0.json"}
 
 const DATE_DIRS = '^/(?P<name>some_dir|some_other_dir)/(?P<version>[0-9]{8}(?:[^0-9./][^/]*)?)/'
 
@@ -32,7 +32,8 @@ def fixture-fetch [--delete-status: int = 204]: nothing -> closure {
     let listing = ($REPOS | each {|r| {name: $r.name, format: $r.format, type: "proxy"}}
         | append {name: $HOSTED.name, format: $HOSTED.format, type: "hosted"})
     let pages = ($REPOS | append $HOSTED | reduce --fold {} {|r, acc|
-        $acc | insert $r.name (open $"($root)/($r.fixture)" | get items)
+        # Under the listed name: the hosted repository borrows a proxy's components.
+        $acc | insert $r.name (open $"($root)/($r.fixture)" | get items | update repository $r.name)
     })
     {|req|
         if $req.method == "DELETE" {
@@ -130,7 +131,7 @@ run-suite "end to end" [
 
     # --- scoped yum ---
     { name: "yum components carry a path-derived scope, not the implicit one", run: {||
-        let rows = (run-all | get report.records | where repository == "yum-proxy-resources.ovirt.org")
+        let rows = (run-all | get report.records | where repository == "fedora-current-proxy")
         let scopes = ($rows | get scope | uniq)
         assert greater ($scopes | length) 1
         assert not ("*" in $scopes)
@@ -180,13 +181,13 @@ run-suite "end to end" [
         assert equal $dry.report.summary.counts.deleted 0
     } }
 
-    # --- the recorded raw hosted repository ---
-    { name: "the recorded raw hosted repository is processed beside the proxies under the opt-in", run: {||
+    # --- a raw hosted repository ---
+    { name: "a raw hosted repository is processed beside the proxies under the opt-in", run: {||
         let out = (run-all {repositories: ($REPOS | get name | append $HOSTED.name), allow_hosted: true})
         assert equal $out.exit_code $EXIT_OK
         assert ($HOSTED.name in $out.report.summary.repositories)
         let rows = ($out.report.records | where repository == $HOSTED.name)
-        assert equal ($rows | length) 2
+        assert equal ($rows | length) (open $"((fixtures-root))/($HOSTED.fixture)" | get items | length)
         assert equal ($rows | get decision | uniq) ["keep"]
         assert equal ($rows | get reason | uniq) ["group-within-keep"]
     } }
